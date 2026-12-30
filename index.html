@@ -104,16 +104,15 @@
         "@id": "https://ammerallj.design/#selected-work",
         "name": "Selected work",
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "numberOfItems": 5,
+        "numberOfItems": 4,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "item": {
               "@type": "CreativeWork",
-              "@id": "https://ammerallj.design/#work-messaging",
-              "name": "Creating Continuity Across Messaging",
-              "description": "I defined an interaction model for messaging across Facebook, connecting fragmented entry points and clarifying when conversations should stay in-app or hand off to Messenger.",
+              "@id": "https://ammerallj.design/#work-accessibility",
+              "name": "Accessibility at Meta",
               "author": { "@id": "https://ammerallj.design/#jenna" }
             }
           },
@@ -122,9 +121,9 @@
             "position": 2,
             "item": {
               "@type": "CreativeWork",
-              "@id": "https://ammerallj.design/#work-accessibility",
-              "name": "Shaping Accessibility Across Products",
-              "description": "I designed how accessibility guidance surfaced across Meta, from AI-assisted product decisions and review tools to its first centralized public accessibility destination.",
+              "@id": "https://ammerallj.design/#work-messaging",
+              "name": "Facebook Private Sharing",
+              "url": "https://ammerallj.design/work/facebook-messaging",
               "author": { "@id": "https://ammerallj.design/#jenna" }
             }
           },
@@ -134,8 +133,7 @@
             "item": {
               "@type": "CreativeWork",
               "@id": "https://ammerallj.design/#work-loop",
-              "name": "Designing portable components across apps",
-              "description": "I established how live components preserved their identity and behavior across Microsoft 365, shaping the first components in Teams and a patented control for sharing and connections.",
+              "name": "Microsoft Loop",
               "author": { "@id": "https://ammerallj.design/#jenna" }
             }
           },
@@ -144,21 +142,8 @@
             "position": 4,
             "item": {
               "@type": "CreativeWork",
-              "@id": "https://ammerallj.design/#work-groups",
-              "name": "Helping People Navigate Communities",
-              "description": "I redesigned navigation, states, and key entry points across Groups Home, improving orientation and aligning more of the experience with Facebook's design system.",
-              "author": { "@id": "https://ammerallj.design/#jenna" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "CreativeWork",
-              "@id": "https://ammerallj.design/#work-threadscape",
-              "name": "Spatial History for Conversational AI",
-              "url": "https://ammerallj.design/work/AI-conversation",
-              "description": "I designed and built a prototype that reimagines AI chat history as a spatial canvas of connected themes, so people can return to ideas without starting from scratch.",
+              "@id": "https://ammerallj.design/#work-office",
+              "name": "Modernizing Office 365",
               "author": { "@id": "https://ammerallj.design/#jenna" }
             }
           }
@@ -170,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=124fdea3" />
+  <link rel="stylesheet" href="style.css?v=d34ceaa6" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -244,15 +229,15 @@
     <section class="landing" aria-labelledby="landing-heading">
       <div class="landing-top">
         <div class="landing-group">
-          <p>Jenna Ammerall</p>
+          <p><a data-home>Jenna Ammerall</a></p>
           <p class="landing-pair"><span>Interaction Design</span> <span>Accessibility</span></p>
         </div>
         <div class="landing-group">
-          <p>Contact</p>
+          <p><a data-contact>Contact</a></p>
           <p class="landing-pair"><a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a> <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, /in/ammerallj/ (opens in new tab)">/in/ammerallj/</a></p>
         </div>
         <nav class="landing-group landing-group--end" aria-label="Site navigation">
-          <button type="button" data-portfolio-open aria-controls="portfolio-page" aria-expanded="false">Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+          <button type="button" data-work-open>Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
           <button type="button" data-about-toggle aria-controls="about-page" aria-expanded="false">About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
           <!-- Resume has no file yet, so it is not a link. When the PDF arrives, rename data-href to href with
                its path, and add target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in new tab)". -->
@@ -266,36 +251,36 @@
           <p><time datetime="2027-01">Jan 2027</time></p>
         </div>
       </div>
-    </section>
 
-    <!-- Portfolio page: a white page stacked over the home, opened by the top nav's
-         Portfolio item (which becomes Close). Closed = inert + hidden. -->
-    <section class="portfolio-page" id="portfolio-page" role="dialog" aria-modal="true" aria-labelledby="portfolio-title" aria-hidden="true" inert>
-      <button type="button" class="portfolio-close" data-portfolio-close aria-label="Close selected work"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button type="button" class="portfolio-back" data-portfolio-back aria-label="Back to selected work" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="portfolio-project" hidden><iframe class="portfolio-project-frame" title="Case study" src="about:blank"></iframe></div>
-      <div class="portfolio-scroll" data-lenis-prevent>
-      <div class="site-container portfolio-inner">
-        <h2 class="portfolio-title" id="portfolio-title">Selected Work</h2>
-        <div class="portfolio-stills" aria-hidden="true">
-          <video class="portfolio-still" data-still="thoughts" data-src="images/thread-card.mp4?v=3" width="3360" height="2280" style="--still-ratio: 3360 / 2280" muted loop playsinline preload="none" tabindex="-1"></video>
-          <video class="portfolio-still" data-still="loop" data-src="images/loop-cover-card.mp4" width="1680" height="970" style="--still-ratio: 1680 / 970" muted loop playsinline preload="none" tabindex="-1"></video>
-          <span class="portfolio-still-caption" data-still="loop">Case study coming soon</span>
-          <video class="portfolio-still" data-still="share" data-src="images/messaging-card-flow.mp4?v=2" width="1902" height="2940" style="--still-ratio: 1902 / 2150; --still-vh: 90" muted loop playsinline preload="none" tabindex="-1"></video>
+      <!-- SELECTED WORK (Figma 639:42): the same screen with its lower part swapped (.landing.is-work).
+           Pointing at, focusing or tapping a project shows its image. A project with a page is a link
+           (data-project); one without is a button until its page exists. -->
+      <div class="landing-work" id="work-view">
+        <h2 class="visually-hidden" id="work-heading" tabindex="-1">Selected Work</h2>
+        <ol class="work-index" role="list">
+          <li><button type="button" data-work="accessibility" aria-pressed="true"><span>01</span> Accessibility at Meta</button></li>
+          <li><a href="work/facebook-messaging.html" data-work="sharing" data-project><span>02</span> Facebook Private Sharing</a></li>
+          <li><button type="button" data-work="loop" aria-pressed="false"><span>03</span> Microsoft Loop</button></li>
+          <li><button type="button" data-work="office" aria-pressed="false"><span>04</span> Modernizing Office 365</button></li>
+        </ol>
+        <!-- 4:5 frame. Office 365 has no image yet, so it shows the frame's grey. -->
+        <div class="work-figure">
+          <div class="work-frame">
+            <img class="is-active" data-work-image="accessibility" src="images/ax-overview1.jpg" width="1100" height="1400" alt="Meta's public accessibility site: its home page, resources and feature list." loading="lazy" />
+            <img data-work-image="sharing" src="images/messaging-overview2.jpg" width="1100" height="1400" alt="A Facebook conversation with a confirmation that a message was sent, and a See chat link." loading="lazy" />
+            <img data-work-image="loop" src="images/loop-overview1.jpg" width="1100" height="1400" alt="A Loop component with its header, content area and activity bar pulled apart." loading="lazy" />
+          </div>
         </div>
-        <p class="portfolio-desc"><span class="pause-line">There’s more to the work than what’s here.</span> <span class="pause-line">If you’re curious, say hi and I’ll send you a link to the full case studies.</span> <a class="portfolio-email" href="mailto:ammerallj@gmail.com">ammerallj@gmail.com<svg class="portfolio-email-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <ul class="pause-stills" role="list" aria-label="Selected work">
-          <li><strong>Building accessibility foundations</strong><p>Established shared accessibility practices and AI-assisted workflows for product teams, making features and support easier for people with disabilities to find.</p><span class="pause-eyebrow">Meta, 2026</span></li>
-          <li data-still="thoughts"><strong><a class="pause-still-link" href="work/AI-conversation.html">A spatial history for AI conversations<svg class="pause-still-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></strong><p>Built a live prototype that groups chats by emerging themes and lets people explore how those themes evolve over time.</p><span class="pause-eyebrow">Concept, 2026</span></li>
-          <li data-still="share"><strong><a class="pause-still-link" href="work/facebook-messaging.html">Connecting sharing to conversation on Facebook<svg class="pause-still-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></strong><p>Redesigned what happens after a private share uncovered fragmented messaging entry points and led to a broader effort to unify them.</p><span class="pause-eyebrow">Meta, 2023</span></li>
-          <li><strong>Bringing Community Chats into Facebook Groups</strong><p>Helped shape where active chats appeared on Group Home so members could see what was happening and join the conversation.</p><span class="pause-eyebrow">Meta, 2023</span></li>
-          <li data-still="loop"><strong>Designing portable components across apps</strong><p>Defined the early model for collaborative content across Teams, Outlook, and Loop, spanning brand identity and interaction architecture.</p><span class="pause-eyebrow">Microsoft, 2022</span><span class="visually-hidden">Case study coming soon</span></li>
-        </ul>
-      </div>
       </div>
     </section>
 
-    <!-- About page: the same white page as Selected Work, opened by the top nav's
+    <!-- Case study: a project's own page, shown over Selected Work in a frame. Closed = inert + hidden. -->
+    <section class="portfolio-page" id="project-page" role="dialog" aria-modal="true" aria-label="Case study" aria-hidden="true" inert>
+      <button type="button" class="portfolio-close" data-project-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="portfolio-project"><iframe class="portfolio-project-frame" title="Case study" src="about:blank"></iframe></div>
+    </section>
+
+    <!-- About page: a white page over the home, opened by the top nav's
          About item. Closed = inert + hidden. Copy moved here from the old #about. -->
     <section class="portfolio-page about-page" id="about-page" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true" inert>
       <button type="button" class="portfolio-close" data-about-close aria-label="Close about"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
@@ -335,79 +320,98 @@
 
 
   <script>
+    // SELECTED WORK: a second state of the same screen, with its own address (#selected-work) so the
+    // browser's Back button, Escape and the name at the top left all return to the landing.
     (function () {
       var root = document.documentElement;
-      var page = document.getElementById('portfolio-page');
-      var btn = document.querySelector('[data-portfolio-open]'); // the hero's Selected work button
-      var home = document.getElementById('main-content');
-      if (!page || !btn) return;
-      var closeBtn = page.querySelector('[data-portfolio-close]');
-      function set(open) {
-        root.classList.toggle('is-portfolio-open', open);
-        if (!open && page.classList.contains('is-project-open')) { page.classList.remove('is-project-open'); proj.hidden = true; backBtn.hidden = true; frame.src = 'about:blank'; }
-        // Hold the home still while the page is up (Lenis listens on window).
-        if (window.__lenis) { if (open) window.__lenis.stop(); else window.__lenis.start(); }
+      var landing = document.querySelector('.landing');
+      var openBtn = document.querySelector('[data-work-open]');
+      var home = document.querySelector('[data-home]');
+      var contact = document.querySelector('[data-contact]');
+      var page = document.getElementById('project-page');
+      if (!landing || !openBtn || !page) return;
+      var HASH = '#selected-work';
+      var isWork = function () { return landing.classList.contains('is-work'); };
+
+      function render() {
+        // #work-section is what the case-study pages' own Work link points at.
+        var work = location.hash === HASH || location.hash === '#work-section';
+        landing.classList.toggle('is-work', work);
+        landing.setAttribute('aria-labelledby', work ? 'work-heading' : 'landing-heading');
+        if (work) {
+          openBtn.setAttribute('aria-current', 'page');
+          home.setAttribute('href', './');
+          contact.setAttribute('href', 'mailto:ammerallj@gmail.com'); // the address itself is hidden here
+        } else {
+          openBtn.removeAttribute('aria-current');
+          home.removeAttribute('href');
+          contact.removeAttribute('href');
+        }
+      }
+      function goHome() {
+        history.pushState(null, '', location.pathname + location.search);
+        render();
+        openBtn.focus({ preventScroll: true });
+      }
+      openBtn.addEventListener('click', function () {
+        if (isWork()) return;
+        history.pushState(null, '', HASH);
+        render();
+        document.getElementById('work-heading').focus({ preventScroll: true });
+      });
+      home.addEventListener('click', function (e) {
+        if (!isWork() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        goHome();
+      });
+      window.addEventListener('popstate', function () { setProject(null); render(); });
+      render();
+
+      // The image follows the project being pointed at, focused or tapped, and stays on the last one.
+      var items = landing.querySelectorAll('[data-work]');
+      var images = landing.querySelectorAll('[data-work-image]');
+      function show(item) {
+        var id = item.getAttribute('data-work');
+        images.forEach(function (img) { img.classList.toggle('is-active', img.getAttribute('data-work-image') === id); });
+        items.forEach(function (el) { if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', el === item ? 'true' : 'false'); });
+      }
+      items.forEach(function (item) {
+        ['pointerenter', 'focus', 'click'].forEach(function (type) {
+          item.addEventListener(type, function () { show(item); });
+        });
+      });
+
+      // A project with a page opens over the list in a frame (its ?embed mode hides the site chrome).
+      var frame = page.querySelector('iframe');
+      var closeBtn = page.querySelector('[data-project-close]');
+      var lastLink = null;
+      function setProject(link) {
+        var open = !!link;
+        if (open === page.classList.contains('is-open')) return;
+        page.classList.toggle('is-open', open);
         page.inert = !open;
         page.setAttribute('aria-hidden', open ? 'false' : 'true');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        // The home underneath (nav button included) is out of reach while the
-        // page is up; the X inside the page dismisses it.
-        home.querySelectorAll('.landing a, .landing button').forEach(function (el) {
-          if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
-        });
-        if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
+        landing.inert = open;
+        // replace(), so the frame never adds its own step to the Back button
+        frame.contentWindow.location.replace(open ? link.href + '?embed=1' : 'about:blank');
+        if (open) { lastLink = link; closeBtn.focus({ preventScroll: true }); }
+        else if (lastLink) lastLink.focus({ preventScroll: true });
       }
-      btn.addEventListener('click', function () { set(true); });
-      // A project with a page opens INSIDE the modal (an iframe of its page, chrome hidden);
-      // the back button (or Esc) returns to the list; the X always closes the modal.
-      var proj = page.querySelector('.portfolio-project');
-      var frame = page.querySelector('.portfolio-project-frame');
-      var backBtn = page.querySelector('[data-portfolio-back]');
-      var lastLink = null;
-      function openProject(a) {
-        lastLink = a;
-        frame.src = a.getAttribute('href') + '?embed=1';
-        proj.hidden = false;
-        page.classList.add('is-project-open');
-        backBtn.hidden = false;
-        backBtn.focus({ preventScroll: true });
-      }
-      function closeProject() {
-        page.classList.remove('is-project-open');
-        proj.hidden = true;
-        backBtn.hidden = true;
-        frame.src = 'about:blank';
-        if (lastLink) lastLink.focus({ preventScroll: true });
-      }
-      page.querySelectorAll('.pause-still-link').forEach(function (a) {
-        a.addEventListener('click', function (e) {
+      landing.querySelectorAll('[data-project]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; // new tab / window still works
           e.preventDefault();
-          openProject(a);
+          setProject(link);
         });
       });
-      function back() {
-        if (page.classList.contains('is-project-open')) { closeProject(); return; }
-        set(false); btn.focus({ preventScroll: true });
-      }
+      closeBtn.addEventListener('click', function () { setProject(null); });
       window.addEventListener('message', function (e) {
-        if (e.origin === location.origin && e.data && e.data.type === 'portfolio-close-project' && page.classList.contains('is-project-open')) closeProject();
-      });
-      backBtn.addEventListener('click', closeProject);
-      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
-      // Each project's clip loads on first hover, restarts each time, pauses on leave.
-      page.querySelectorAll('li[data-still]').forEach(function (item) {
-        var clip = page.querySelector('video[data-still="' + item.getAttribute('data-still') + '"]');
-        if (!clip) return;
-        item.addEventListener('mouseenter', function () {
-          if (!clip.getAttribute('src')) clip.setAttribute('src', clip.getAttribute('data-src'));
-          clip.currentTime = 0;
-          var p = clip.play(); if (p && p.catch) p.catch(function () {});
-        });
-        item.addEventListener('mouseleave', function () { clip.pause(); });
+        if (e.origin === location.origin && e.data && e.data.type === 'portfolio-close-project') setProject(null);
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) back();
+        if (e.key !== 'Escape' || root.classList.contains('is-about-open')) return; // About closes itself
+        if (page.classList.contains('is-open')) setProject(null);
+        else if (isWork()) goHome();
       });
     })();
   </script>

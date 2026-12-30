@@ -32,8 +32,12 @@ how they overwrite each other's work. `.claude/settings.json` sets
 
 ## ⚠️ CURRENT HOME PAGE (2026-12): the pink landing, one screen, no scroll
 Built from Figma `8Gznm4LComguDcEPkzbcGb` / `639:15`. Markup is `section.landing` in `index.html`,
-styles in `css/components/landing.css` (imported last), fonts self-hosted in `fonts/` (Geist 500, Geist
-Serif 400, OFL). `paused.css` still styles the Selected Work and About dialogs. The gradient home
+styles in `css/components/landing.css` (imported last), fonts self-hosted in `fonts/` (Geist 500 and 700, Geist
+Serif 400, OFL). `paused.css` still styles the About and case-study dialogs.
+**Selected Work** (Figma `639:42`) is a second state of the same screen, not a page: `.landing.is-work`, address
+`#selected-work`, markup `.landing-work`, styles in `landing.css`. A project with a page is an `<a data-project>`
+(opens over the list in an iframe with `?embed=1`); one without is a `<button>`. The earlier five-item list with
+descriptions is in the archive below. `work/AI-conversation.html` still exists but nothing links to it. The gradient home
 it replaced is in `archive/gradient-home-2026-12/`. Phone is not designed yet. The GitHub graph
 is gone from the page, so `scripts/update-github-commits.py` exits with "markers not found".
 **Everything below about the hero, nav, Work, About and Contact sections describes older versions.**
