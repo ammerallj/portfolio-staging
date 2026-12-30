@@ -30,6 +30,14 @@ how they overwrite each other's work. `.claude/settings.json` sets
   remove deletes the branch.** Until it has been staged, the answer is KEEP.
   Say so in your last message.
 
+## ⚠️ CURRENT HOME PAGE (2026-12): the pink landing, one screen, no scroll
+Built from Figma `8Gznm4LComguDcEPkzbcGb` / `639:15`. Markup is `section.landing` in `index.html`,
+styles in `css/components/landing.css` (imported last), fonts self-hosted in `fonts/` (Geist 500, Geist
+Serif 400, OFL). `paused.css` still styles the Selected Work and About dialogs. The gradient home
+it replaced is in `archive/gradient-home-2026-12/`. Phone is not designed yet. The GitHub graph
+is gone from the page, so `scripts/update-github-commits.py` exits with "markers not found".
+**Everything below about the hero, nav, Work, About and Contact sections describes older versions.**
+
 ## File Map
 - **Project overview pages:** `work/*.html` (4) — see **Project Overview Pages** below.
 - **Main HTML:** `index.html` — structure/content only. A tiny inline `<script>` in `<head>` sets `is-motion` + `is-loading` pre-paint (both only when JS runs, so no-JS visitors aren't left on a blank page); ends with a single `<script src="js/main.js" defer>`.

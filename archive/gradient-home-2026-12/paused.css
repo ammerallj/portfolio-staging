@@ -1,0 +1,1100 @@
+/* SITE PAUSED (2026-12) — the whole page is the gradient field plus Contact's
+   contents. Loaded after responsive.css so it wins every tier without !important.
+   The field is the landing's own (JPEG + WebGL canvas + grain, all .page-field)
+   but laid FIXED over the full viewport and with NO white scrim: the mask that
+   dissolved it into cream is removed, so colour runs edge to edge. To resume the
+   site, restore archive/site-pause-2026-12/ and delete this file + its @import. */
+
+body.is-paused .page-field {
+  position: fixed;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  transform: none;
+  object-fit: cover;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* The content sits on the colour: white type, as Contact's was on blue. */
+/* The home is exactly one screen tall at every width: it never scrolls and the
+   type and spacing give way to fit. (overflow-y: auto is only a safety net for
+   windows too small for the content; it shows nothing otherwise.) */
+html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
+:root { --edge: min(var(--page-gutter), 20px); } /* the tighter edge for the nav and footer */
+/* TIGHTER EDGES (2026-12): the nav and the footer/home frame sit 20px from the screen's
+   edges (16 on phones) instead of the page gutter. Scoped, so the modals keep theirs. */
+.pause, .top-nav { --page-gutter: var(--edge); }
+
+.pause {
+  position: relative;
+  height: 100svh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  align-items: center;
+  /* The page's top and bottom edge gutter is the same token as the sides. */
+  padding-block: var(--page-gutter);
+  color: var(--color-black);
+  transition: color 0.9s ease;
+}
+
+.pause-inner {
+  /* Three rows: the headline sits in the middle one, so it is centred on the
+     frame; the supporting content takes the last and rests on the bottom edge. */
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  width: 100%;
+  min-height: calc(100svh - 2 * var(--page-gutter));
+}
+
+.pause-lead { grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; /* headline to button */ }
+/* headline + a tapering vertical hairline + a line of body text to its right */
+.pause-head { display: flex; align-items: stretch; gap: 64px;
+  max-width: 100%;
+} /* headline to the vertical line; the body text sits the same 64px beyond it (padding-left on .pause-aside) */
+/* the headline box is shrunk to its widest line (js: initCrosshair), so the gap to the vertical line equals the gap between the line and the body text */
+.pause-head .pause-message { flex: 0 0 auto; }
+.pause-aside {
+  --pause-line-top: 72px; /* page y where the vertical line begins: clear of the top nav */
+  flex: 0 0 auto;
+  width: 500px;
+  flex-shrink: 1; min-width: 0;
+  align-self: stretch;
+  display: block;
+  margin: 0;
+  padding-left: 64px;
+  font-size: var(--size-base);
+  line-height: 1.4;
+}
+/* the line runs the full height of the page, solid at the top and tapering to nothing at the bottom */
+/* the text drops below the headline into the lower-right quadrant: top: 100% is the headline's height, then
+   the lead's 32px gap + the rule's 66px offset below the row's top + a 24px inset under the horizontal line */
+.pause-aside-text { display: block; position: relative; top: calc(100% + 32px + 102px + 64px); }
+/* The second spotlight: the same soft white orb the headline has, behind the body text. */
+.pause-aside-text { isolation: isolate; }
+.pause-aside-text::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3.5em -4.5em;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0.12) 82%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+.pause-aside::before {
+  content: '';
+  position: absolute; /* left unset: it starts where the text column does; the containing block is the frame (.pause-inner) */
+  margin-left: -64px;
+  top: calc(var(--pause-line-top) - var(--page-gutter)); /* starts below the top nav, so it never runs through the links */
+  bottom: calc(-1 * var(--page-gutter));
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) calc(var(--pause-iy, 0px) + var(--pause-dy, 0px) + var(--page-gutter) - var(--pause-line-top)), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the horizontal line */
+}
+/* a hairline under the button across the whole frame, solid at the left and tapering to nothing at the right.
+   Left unplaced vertically so it sits just below the button; the frame (.pause-inner) is its containing block. */
+.pause-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-top: 102px; /* the button's 38px plus a 64px gap (the same 64px as every other gap at the crossing): its static position is the row's top */
+  height: 1px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) calc(var(--pause-ix, 0px) + var(--pause-dx, 0px)), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the vertical line */
+  translate: 0 var(--pause-dy, 0px);
+  pointer-events: none;
+}
+.pause-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--size-base);
+  cursor: pointer;
+}
+/* hover: a translucent white backplate fades in behind the label */
+/* The backplate is its own layer behind the label, grown past the button and blurred, so its edges
+   dissolve into the gradient instead of ending on the hairline. */
+.pause-cta { position: relative; isolation: isolate; }
+.pause-cta::before {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  filter: blur(9px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.pause-cta:hover::before, .pause-cta:focus-visible::before { opacity: 1; }
+.pause-cta-arrow { display: inline-block; transition: translate 0.25s ease; }
+.pause-cta:hover .pause-cta-arrow, .pause-cta:focus-visible .pause-cta-arrow { translate: 4px 0; }
+
+.pause-message {
+  max-width: none;
+  /* the tier's size, held down by the window's height and width so the lockup
+     always fits one screen */
+  font-size: min(var(--project-block-title-size), 5.6svh, 8vw); /* one step up: 40 -> 36 -> 32 */
+  text-align: left;
+  position: relative;
+  isolation: isolate;
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif; /* PT Serif ships 400 and 700 only */
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance; /* lines break to near-equal widths */
+}
+
+.pause-line { display: block; }
+
+/* A soft white oblong orb behind the headline, so the type keeps its contrast whatever
+   the gradient is doing underneath. Wider than tall (it follows the text block), and
+   feathered to nothing at the edge so it reads as glow, not as a plate. */
+.pause-message::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -4em -4.2em;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0.12) 82%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.pause-support {
+  grid-row: 3;
+  align-self: start;
+  /* The seam under the headline is the site's group gap token. */
+  margin-top: var(--gap-group);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+
+.pause-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap-group);
+}
+
+.pause-mind {
+  max-width: var(--width-right-column);
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
+
+.pause-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pause-prev {
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
+
+.pause-links a {
+  color: inherit;
+  font-size: var(--size-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pause-links-sep { opacity: 0.4; }
+/* The links live in the top nav now: centred on the bar at wide widths, and on
+   phones (where the bar is full) pinned to the bottom-right corner of the frame. */
+.top-nav .pause-links {
+  position: fixed;
+  right: var(--page-gutter);
+  bottom: var(--page-gutter);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+}
+@media (min-width: 681px) {
+  .top-nav .pause-links { position: absolute; right: auto; bottom: auto; top: var(--page-gutter); left: 50%; translate: -50% 0; line-height: 22px; }
+}
+.pause-time { font-size: var(--size-sm); line-height: 1.4; }
+/* Hover the time and the place spells itself in, letter by letter, as the time fades out. */
+.pause-clock { position: relative; display: inline-block; cursor: default; }
+.pause-clock .pause-time { display: block; transition: opacity 0.25s ease; }
+.pause-place {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: var(--size-sm);
+  line-height: 1.4;
+  pointer-events: none;
+}
+.pause-place span {
+  opacity: 0;
+  translate: 0 5px;
+  filter: blur(3px);
+  transition: opacity 0.3s ease, translate 0.3s ease, filter 0.3s ease;
+}
+.pause-clock:hover .pause-time { opacity: 0; }
+.pause-clock:hover .pause-place span {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  transition-delay: calc(var(--i) * 35ms);
+}
+.pause-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Copy-to-clipboard feedback on a mailto link (js/main.js initCopyEmail): the address fades out and
+   "Copied to clipboard" spells in over it, letter by letter like the clock's place, then spells back
+   when .is-copied is removed. The underline drops while it shows; the ink is captured by JS (--copy-ink). */
+a[href^="mailto:"] { position: relative; }
+a[href^="mailto:"] > *:not(.copy-reveal):not(.copy-orig) { transition: opacity 0.25s ease; }
+a[href^="mailto:"].is-copied, a[href^="mailto:"].is-reverting { color: transparent; text-decoration: none; }
+a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0; }
+.copy-reveal, .copy-orig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--copy-ink);
+  pointer-events: none;
+}
+.copy-reveal { justify-content: center; }
+.copy-orig { justify-content: flex-start; }
+.copy-reveal span, .copy-orig span {
+  opacity: 0;
+  translate: 0 5px;
+  filter: blur(3px);
+  transition: opacity 0.3s ease, translate 0.3s ease, filter 0.3s ease;
+}
+.is-copied .copy-reveal span,
+.is-reverting .copy-orig span {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  transition-delay: calc(var(--i) * 35ms);
+}
+
+.pause .contact-commits { margin: 0; }
+/* The graph here is SPARK ARTWORK: white blocks, the last six months only (js/main.js
+   initCommitTips hides the older weeks, .is-old), and every block carries --s (0..1), its
+   energy from the pointer's nearness and from click ripples. --s lifts it: bigger, brighter,
+   glowing. At rest --s is 0 and it reads as the plain graph. */
+.pause .commit-grid { --commit-gap: 0px; }
+.pause .commit-grid i {
+  position: relative;
+  background: none;
+  aspect-ratio: 1;
+  opacity: var(--fade, 1);
+}
+/* each cell is a square slot; the dot is a small disc in its middle */
+.pause .commit-grid i::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--jx, 0) * 1px) calc(-50% + var(--jy, 0) * 1px); /* nudged off the lattice at random, and spread out at the left and top edges (js) */
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-image: linear-gradient(rgba(255, 255, 255, calc(var(--s, 0) * 0.9)), rgba(255, 255, 255, calc(var(--s, 0) * 0.9)));
+  scale: calc(1 + var(--s, 0) * 1.6);
+  box-shadow: 0 0 calc(var(--s, 0) * 18px) calc(var(--s, 0) * 2px) rgba(255, 255, 255, calc(var(--s, 0) * 0.85));
+}
+.pause .commit-grid .is-old { display: none; }
+.pause .commit-grid .c1::before { background-color: rgba(255, 255, 255, 0.66); }
+.pause .commit-grid .c2::before { background-color: rgba(255, 255, 255, 0.78); }
+.pause .commit-grid .c3::before { background-color: rgba(255, 255, 255, 0.9); }
+.pause .commit-grid .c4::before { background-color: var(--color-white); }
+
+/* Wide screens: the links go to the bottom-right corner of the frame. The
+   description takes the headline's width (the column is sized by the headline
+   alone — contain: inline-size keeps the description's own text out of that
+   sizing) and rests on the bottom edge, with the graph stacked above it. */
+@media (min-width: 1024px) { /* the crossing layout holds down to the largest tablet; below it only the horizontal line stays */
+  /* Three rows: the headline sits in the middle one, centred on the frame; the
+     support block (graph over description) takes the last and rests on the
+     bottom edge, the group gap token still holding the seam above it. */
+  .pause-inner { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; }
+  /* FIVE of the site's twelve columns (was eight): 5 x (100vw - 2 gutters - 11 x 20px)/12 + 4 x 20px,
+     written against --page-gutter so it follows the gutter.
+     The description follows, since it takes the headline's width. */
+  .pause-lead { justify-self: start; margin-left: calc((100vw - 2 * var(--page-gutter) - 220px) / 12 + 20px); /* one column in: the column that starts nearest the END of "Jenna Ammerall" in the top nav */ max-width: calc(100% - ((100vw - 2 * var(--page-gutter) - 220px) / 12 + 20px)); /* never past the frame: the body text shrinks to fit */ }
+  .pause-message { max-width: calc(6 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 100px); } /* six columns */
+  /* The headline + button are one group, centred on the space BETWEEN the top nav (~51px) and the footer
+     row (~40px): the grid centres on the whole frame, so nudge it by half the difference. */
+  .pause-lead { align-self: center; margin-top: -120px; } /* raised: the headline, button and both hairlines ride up together */
+  .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
+  /* The graph is stood up in the LAST THIRD of the frame and centred vertically between the top nav
+     and the footer hairline, as small dots. The headline lead rides above it. */
+  .pause .contact-commits {
+    position: absolute;
+    z-index: 0;
+    left: 66.667%;
+    right: var(--page-gutter); /* the right gutter, where About ends */
+    top: calc(var(--page-gutter) * 2 + 38px);
+    bottom: calc(var(--size-sm) * 1.4 + var(--page-gutter) * 2);
+    width: auto;
+    justify-content: center; /* the dots sit vertically centred in that space */
+  }
+  /* A full year, one column per week, across the right half. It starts at 30% opacity on
+     the left and builds to full on the right, so the eye stays on the headline. */
+  .pause .contact-commits .commit-grid {
+    /* (the left-to-right fade is per dot now, --fade set by js, so dots scattered out past
+       the grid's edge keep it) */
+    /* The days run in reading order, wrapped to fill the whole last third: js/main.js
+       (initCommitTips) picks the column count --cols so square slots cover the width and
+       fit the height, so the gap between rows equals the gap between columns. */
+    width: auto;
+    margin-right: calc(-0.38 * 100% / var(--cols, 7)); /* the last dots' edge, not their slot's, sits on the gutter */
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+  .pause .contact-commits .commit-drops {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), #000);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), #000);
+  }
+  .pause-lead { z-index: 1; } /* a grid item, so no position needed; it must not become the line's containing block */
+  .pause-mind .pause-line { display: inline; }
+  .pause-meta { display: block; }
+  .pause-mind { max-width: none; contain: inline-size; }
+
+  /* the time sits on the frame's centre line, level with the line at each side */
+  .pause-clock { position: absolute; right: var(--page-gutter); bottom: 0; } /* bottom-right of the footer row, on the same right gutter as About */
+  .pause-place { justify-content: flex-end; } /* the place spells in from the same right edge */
+}
+
+/* One screen at every size: tablets and phones let the italic line wrap, run the
+   links in a row and tighten the seams, so the graph still lands inside the frame. */
+@media (max-width: 1023px) {
+  .pause-inner { grid-template-columns: minmax(0, 1fr); }
+  .pause .pause-message em { white-space: normal; }
+  .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
+  .pause-meta { gap: var(--gap-content); }
+  .pause-head { flex-direction: column; gap: var(--gap-content); }
+  .pause-aside { width: auto; padding-left: 0; }
+  .pause-aside-text { position: static; margin-top: 0; }
+  .pause-aside-text::before { display: none; }
+  .pause-aside::before { display: none; } /* no vertical line: only the horizontal one stays */
+  .pause-cta-row { padding-bottom: 64px; } /* room for the line, with the same gap above and below it */
+  .pause-rule { margin-top: calc(38px + 32px); }
+  .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 0.5em; }
+}
+/* Stacked layouts (tablets and phones): the role line and the time sit on the frame's bottom edge, like the desktop's.
+   (The phones' links now live in the [Menu].) */
+@media (max-width: 1023px) {
+  .pause-inner { position: relative; }
+  .pause-meta { position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: var(--page-gutter); flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .pause-meta .pause-clock { flex: none; }
+}
+@media (max-height: 560px) {
+  .pause-message { font-size: min(var(--section-title-size), 5.6svh, 8vw); }
+  .pause-support { margin-top: 12px; gap: 8px; }
+}
+
+@media (max-width: 480px) and (max-height: 600px) {
+  .pause-message { font-size: min(var(--section-title-size), 5svh, 8vw); }
+}
+
+.pause-nowrap { white-space: nowrap; }
+.pause-message em { font-style: italic; white-space: nowrap; }
+
+/* SELECTED WORK LIST — the three projects as one group: a bold name over a grey
+   line of context (who, when). Stacked under the support block on small screens;
+   on wide ones it sits in the last third of the columns. The stills that went
+   with it are parked in images/ (ax-meta-browser.jpg, messaging-send-share.webp,
+   threadscape-thoughts.webp); their staging rules are in git history (5b827c4). */
+.pause-stills {
+  grid-row: 4;
+  margin: var(--gap-group) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* between projects */
+  line-height: 1.3;
+}
+/* each project: its text in one column (the numerals are gone) */
+.pause-stills li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 4px;
+  align-items: start;
+}
+/* Eyebrow: who and when, small and grey, above the project's name. */
+.pause-eyebrow { font-size: var(--size-sm); font-weight: 400; color: rgba(0, 0, 0, 0.72); } /* 8.0:1 on the cream; 5.0:1 even in a dimmed row */
+.pause-stills strong { font-size: var(--size-sm); font-weight: 600; color: var(--color-black); }
+.pause-stills p { margin: 0; font-size: var(--size-sm, 14px); line-height: 1.4; color: rgba(0, 0, 0, 0.7); }
+@media (min-width: 769px) {
+  /* The last four of the twelve columns: 4 x (100vw - 316px)/12 + 3 x 20px,
+     centred on the frame's height. */
+  .pause-stills {
+    position: relative;
+    z-index: 1; /* above the title, whose fading opacity would otherwise paint over it and steal the hover */
+    /* A grid item across all three rows, centred and held to the right edge, so a
+       tall list makes the page taller (and scroll) instead of overflowing it. */
+    grid-row: 1 / span 4;
+    grid-column: 1;
+    justify-self: end;
+    align-self: center;
+    /* equal air above and below keeps it centred and, when the window is short,
+       holds the list clear of the X (36px + a gap) while it scrolls */
+    margin: 52px 0;
+    width: calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
+  }
+}
+
+/* The top nav's one item is a button (it opens the modal): strip the button
+   chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
+   item it sits where the first link did, on the right column's left edge. */
+button.top-nav-link {
+  text-align: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 4px; }
+
+
+/* One nav item, so the bar runs the full page width: the hairline fills the
+   space and Portfolio sits on the right gutter. */
+.top-nav { grid-template-columns: minmax(0, 1fr) auto; column-gap: 46px; } /* 46 = the two pills' 15px overhangs + 16 of air */
+/* Top edge: the Portfolio pill's top (7px above its label) sits one page gutter
+   from the top of the screen, as the content sits one gutter from the sides. */
+.top-nav { height: auto; padding-top: var(--page-gutter); padding-bottom: 0; }
+/* The pill pokes 15px past its label, so the label stops 15px short of the gutter
+   and the PILL's outer edge lands on it, like the top edge does. */
+.top-nav { padding-right: var(--page-gutter); }
+.top-nav .top-nav-link,
+.top-nav .top-nav-link:first-of-type { justify-self: end; }
+
+/* Nav states are the site's own (hero.css .top-nav-link): white type on the gradient, a
+   soft translucent pill and the letter morph on hover. The outline svg the paused page
+   once used is not part of them. */
+.top-nav-stroke { display: none; }
+
+/* The hairline sits 32px from the time and 32px from the Portfolio pill. The pill's
+   left edge is 15px outside its label, so the line stops 32 + 15 = 47px short of
+   the label. (Phones keep the tighter spacing set below.) */
+@media (min-width: 681px) {
+  .top-nav-lead { gap: 32px; padding-right: 47px; }
+}
+
+/* The nav stays on at every width now: it carries Portfolio / Close, and the
+   bottom link list no longer has its own copy. */
+@media (max-width: 680px) {
+  .top-nav { display: flex; align-items: flex-start; gap: 32px; padding-inline: var(--page-gutter); }
+  .top-nav-actions { margin-top: 2.5px; } /* the links' 24px lines level with the name beside them */
+  .top-nav-lead { flex: 1 1 auto; padding-right: 0; }
+}
+
+/* PORTFOLIO PAGE — a white page stacked over the home. It sits under the nav
+   (z-index 95), which turns to dark type while the page is up. It eases in with
+   the same fade + slight scale the modal had, and back out on close. */
+.portfolio-page {
+  position: fixed;
+  /* an 8px frame of the home shows around it on every side */
+  inset: 8px;
+  border-radius: 4px;
+  overflow: hidden; /* the 4px corners clip the cream */
+  z-index: 100; /* over the home's nav (95): the nav stays on the home, covered */
+  display: flex;
+  background: var(--color-bg);
+  color: var(--color-black);
+  opacity: 0;
+  scale: 0.98;
+  visibility: hidden;
+  transition:
+    opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.35s;
+}
+.pause { transition: color 0.9s ease, opacity 0.35s ease; }
+html.is-portfolio-open .pause { opacity: 0; } /* the home's type and lines would show through the email pill's hole */
+html.is-portfolio-open, html.is-about-open { overflow: hidden; } /* the home underneath does not scroll */
+html.is-portfolio-open .portfolio-page:not(.about-page),
+.portfolio-page.is-open {
+  opacity: 1;
+  scale: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* The page's content scrolls vertically when it is taller than the window (short
+   windows, phones); the X stays put because it belongs to the page, not the scroller. */
+.portfolio-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* The Selected Work page's cream is its own layer so the email pill can be a HOLE in it, showing the
+   gradient underneath. initPortfolioHole (js/main.js) writes the hole's outline into --portfolio-hole. */
+.portfolio-page:not(.about-page) { background: transparent; }
+.portfolio-page:not(.about-page) .portfolio-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-bg);
+  clip-path: var(--portfolio-hole, none);
+}
+.portfolio-inner {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+  min-height: 100%;
+  padding-block: var(--page-gutter);
+}
+/* title + access note as one lockup, centred (the list spans all four rows) */
+@media (min-width: 769px) { .portfolio-inner { grid-template-rows: 1fr auto auto 1fr; } }
+.portfolio-title {
+  grid-row: 2;
+  grid-column: 1;
+  font-size: var(--section-title-size);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+/* Hover a project with a still: the still replaces the "Selected Work" title on the left.
+   Pure CSS (:has); desktop with a real pointer only, so touch and narrow layouts keep the title. */
+.portfolio-stills { display: none; }
+@media (hover: hover) and (min-width: 769px) {
+  .portfolio-stills {
+    display: block;
+    position: absolute;
+    left: var(--page-gutter);
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .portfolio-still {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: auto;
+    height: auto;
+    max-height: calc(var(--still-vh, 70) * 1vh);
+    /* the room left of the list: content width - list width - 32px */
+    max-width: calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px);
+    background: transparent;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  /* The clip has no intrinsic size until it loads, so size it from its own ratio (set inline as --still-ratio, uncropped). */
+  video.portfolio-still {
+    width: min(calc(var(--still-vh, 70) * 1vh * var(--still-ratio, 1.5)), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
+    aspect-ratio: var(--still-ratio, 3 / 2);
+    object-fit: contain;
+  }
+  /* Messaging's clip is centred horizontally in the room left of the list (the stills box spans that room). */
+  .portfolio-stills { width: calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px); }
+  /* the clip carries empty cream above and below the phones (same colour as the modal), so crop it to the phones: object-fit cover into the 1902 / 2150 box */
+  .portfolio-still[data-still="share"] { left: 50%; translate: -50% -50%; }
+  video.portfolio-still[data-still="share"] { object-fit: cover; object-position: 50% 32%; }
+  /* The caption sits under the Loop clip, level with its left edge, same size and tone as the meta lines. */
+  .portfolio-still-caption {
+    --loop-w: min(calc(var(--still-vh, 70) * 1vh * 1.732), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
+    position: absolute;
+    left: 0;
+    width: var(--loop-w);
+    text-align: center;
+    top: calc(50% + var(--loop-w) / 1.732 * 0.39 + 48px); /* the windows end ~11% above the clip's bottom edge */
+    font-size: var(--size-sm);
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.72);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portfolio-inner:has(li[data-still="loop"]:hover) .portfolio-still-caption { opacity: 1; }
+  .portfolio-title, .portfolio-desc { transition: opacity 0.3s ease; }
+  .portfolio-title { pointer-events: none; }
+  /* hovering a project with a still dims the rest of the list (to 50%) */
+  .pause-stills li { transition: opacity 0.3s ease; }
+  .pause-stills:has(li[data-still]:hover) li:not(:hover) { opacity: 0.8; } /* dimmed rows keep every line at 4.5:1 or better */
+  /* the still replaces the whole left lockup (title and access note) while it shows */
+  .portfolio-inner:has(li[data-still="thoughts"]:hover) :is(.portfolio-title, .portfolio-desc),
+  .portfolio-inner:has(li[data-still="share"]:hover) :is(.portfolio-title, .portfolio-desc),
+  .portfolio-inner:has(li[data-still="loop"]:hover) :is(.portfolio-title, .portfolio-desc) { opacity: 0; pointer-events: none; }
+  .portfolio-inner:has(li[data-still="thoughts"]:hover) .portfolio-still[data-still="thoughts"],
+  .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-still[data-still="share"],
+  .portfolio-inner:has(li[data-still="loop"]:hover) .portfolio-still[data-still="loop"] { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-still-caption, .portfolio-title, .portfolio-desc { transition: none; } }
+.portfolio-desc {
+  grid-row: 3;
+  grid-column: 1;
+  align-self: start; /* directly under the title, which holds the middle row */
+  margin-top: var(--gap-content);
+  max-width: var(--width-right-column);
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
+
+/* The two projects with a page: the title is the link, with the same up-right arrow
+   as the email button. The link's ::after stretches over the whole item, so the
+   still, the hover and the click all belong to one target. */
+.pause-stills li[data-still] { position: relative; }
+.pause-still-link { color: inherit; text-decoration: none; }
+.pause-still-link::after { content: ''; position: absolute; inset: -6px -8px; }
+.pause-still-link:focus-visible { outline: none; }
+.pause-still-link:focus-visible::after { outline: 2px solid var(--color-black); outline-offset: 0; border-radius: 4px; }
+.pause-still-arrow {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .pause-stills li[data-still]:hover .pause-still-arrow { translate: 0.12em -0.12em; }
+}
+@media (prefers-reduced-motion: reduce) { .pause-still-arrow { transition: none; } }
+
+/* Email as a pill-shaped window onto the gradient, with black type; the arrow nudges up-right on hover. */
+.portfolio-email {
+  display: inline-block;
+  margin-top: var(--gap-content);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: transparent; /* the cream behind it has a pill-shaped hole (--portfolio-hole) */
+  color: var(--color-black);
+  text-decoration: none;
+}
+.portfolio-email-arrow {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .portfolio-email:hover .portfolio-email-arrow { translate: 0.12em -0.12em; }
+}
+.portfolio-email:focus-visible { outline: 2px solid var(--color-black); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .portfolio-email-arrow { transition: none; } }
+
+.top-nav, .top-nav-rule, .top-nav-link, .top-nav-link::before { transition: color 0.35s ease, background-color 0.35s ease; }
+.top-nav { transition: color 0.35s ease, background-color 0.35s ease, padding 0.35s cubic-bezier(0.33, 1, 0.68, 1); }
+.top-nav-stroke path { transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1), stroke 0.35s ease; }
+
+/* The X that dismisses the page: top-right, one gutter in from the page's edges
+   (the same corner the Portfolio pill holds on the home). On hover it tilts a
+   quarter turn. */
+.portfolio-close {
+  position: absolute;
+  top: var(--page-gutter);
+  right: var(--page-gutter);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ecede9; /* solid (0.06 black on cream) so scrolled text never shows through */
+  color: var(--color-black);
+  cursor: pointer;
+  z-index: 3; /* above .portfolio-inner and the project frame, which are positioned and come later */
+}
+.portfolio-close svg { display: block; width: 16px; height: 16px; transition: rotate 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
+.portfolio-close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) {
+  .portfolio-close:hover svg { rotate: 90deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page { transition: none; scale: 1; }
+  .portfolio-close svg { transition: none; }
+}
+
+
+/* A project opened inside the Selected Work modal: its page (?embed) fills the modal,
+   the list is hidden, the X steps back. */
+.portfolio-project { position: absolute; inset: 0; }
+.portfolio-project[hidden] { display: none; }
+.portfolio-project-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--color-bg, #fff); }
+.portfolio-page.is-project-open .portfolio-scroll { display: none; }
+/* the page itself, shown inside that frame: no site chrome */
+html.is-embedded .skip-link,
+html.is-embedded .intro-bar--page,
+html.is-embedded .mobile-menu { display: none; }
+/* The footer is kept in the layout at zero height, not display:none: the rail's scroll-spy
+   (main.js) reads the footer's position to know when to tuck, and a hidden footer reads 0
+   and tucks the rail for good. */
+html.is-embedded .site-footer { height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; }
+
+/* The case-study pages run as one continuous page: no hairline between the sections. */
+main:has(.case-closing-section) > .page-section { border-bottom: none; }
+
+/* Return button, top-left: the X's twin, shown only while a project is open. */
+.portfolio-back {
+  position: absolute;
+  top: var(--page-gutter);
+  left: var(--page-gutter);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ecede9; /* solid (0.06 black on cream) so scrolled text never shows through */
+  color: var(--color-black);
+  cursor: pointer;
+  z-index: 3;
+}
+.portfolio-back[hidden] { display: none; }
+.portfolio-back svg { display: block; width: 16px; height: 16px; transition: translate 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
+.portfolio-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) { .portfolio-back:hover svg { translate: -2px 0; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-back svg { transition: none; } }
+
+
+/* ABOUT PAGE — the same white page as Selected Work (.portfolio-page), opened by the
+   nav's About item. Title left, the bio / facts / photo as one column on the right,
+   the last four of the twelve columns (the width Selected Work's list takes). The page
+   scrolls when the content is taller than the window; short content centres. */
+.about-modal-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--gap-group);
+  align-content: start;
+  min-height: 100%;
+  padding-block: calc(var(--page-gutter) + 52px);
+}
+.about-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+.about-modal-inner .portfolio-title { grid-row: 1; grid-column: 1; }
+.about-modal-photos { grid-row: 2; grid-column: 1; }
+.about-modal-content { grid-row: 3; grid-column: 1; }
+.about-modal-body { display: flex; flex-direction: column; gap: var(--gap-content); }
+.about-modal-body p { margin: 0; font-size: var(--size-base); line-height: 1.45; color: var(--color-black); }
+.about-modal-facts { margin: 0; display: flex; flex-direction: column; gap: var(--gap-content); }
+.about-modal-facts-row {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  column-gap: var(--gap-content);
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
+.about-modal-facts dt { grid-column: 1; grid-row: 1 / span 3; color: rgba(0, 0, 0, 0.45); }
+.about-modal-facts dd { grid-column: 2; margin: 0 0 8px; display: flex; flex-direction: column; }
+.about-modal-facts dd span:last-child { color: rgba(0, 0, 0, 0.7); }
+.about-modal-photos {
+  display: flex;
+  gap: 12px;
+  container-type: inline-size;
+  /* about the height of three 4:5 tiles, fixed so a hovered tile can change width without changing height */
+  aspect-ratio: 1.9 / 1;
+}
+.about-modal-photos figure {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+/* The photo itself never changes size or position: it is a fixed box (as wide as a tile gets
+   on hover) centred in its tile, so growing the tile only widens the crop window onto it. */
+.about-modal-photos img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  width: 54cqw;
+  height: 100%;
+  object-fit: cover;
+}
+/* The portrait is shown smaller than a full hover-width tile, so its beige wall carries on
+   behind it (a left-to-right match of the wall's tone) and the photo's sides feather into it. */
+.about-modal-portrait { background: linear-gradient(to right, #cdc1b4, #e8e2da); }
+.about-modal-portrait img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+/* Black and white at rest (a crisp, slightly high-contrast mono); full colour returns on hover.
+   On the figure, so the portrait's beige wall goes grey with the photo. Touch has no hover, so it
+   stays mono there. */
+.about-modal-photos figure {
+  filter: grayscale(1) brightness(1.02) contrast(1.2); /* rich blacks, detail kept in dark hair */
+  transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1), filter 0.5s ease;
+}
+.about-modal-photos figure:hover { filter: none; }
+/* A slight film grain over each photo: fine monochrome noise, soft-light so it only roughens
+   the tones instead of greying them. It is part of the figure, so it fades with the colour. */
+.about-modal-photos figure { position: relative; }
+.about-modal-photos figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+@media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
+/* Hover (mouse only): the tile under the pointer widens and the other two give way. */
+@media (hover: hover) {
+  .about-modal-photos figure:hover { flex-grow: 1.45; }
+}
+@media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
+@media (min-width: 769px) {
+  .about-modal-inner {
+    grid-template-columns: minmax(0, 1fr) calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
+    align-content: normal;
+    align-items: start;
+    column-gap: 64px;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+  }
+  /* Left side (title + photos) stays put; the right side scrolls on its own. */
+  .about-page .portfolio-scroll { overflow: hidden; }
+  .about-modal-content {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* run the scroller out to the page's edges so text slides off cleanly under the top and bottom */
+    margin-block: calc(-1 * (var(--page-gutter) + 52px));
+    padding-block: calc(var(--page-gutter) + 52px);
+  }
+  .about-modal-content::-webkit-scrollbar { display: none; }
+  .about-modal-inner { grid-template-rows: auto 1fr; }
+}
+
+/* Ink is black everywhere on the gradient (measured >= 4.5:1 against the field at
+   1440x900); the headline carries a hairline light keyline outside the glyphs. */
+.top-nav, .top-nav-link, .top-nav-clock { color: var(--color-black); }
+
+/* "Click me" — a small label that follows the mouse over the background (js/main.js,
+   initHeroField). Never takes pointer events; hidden for touch and while a modal is open. */
+.click-hint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-black);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.click-hint.is-on { opacity: 1; }
+@media (hover: none) { .click-hint { display: none; } }
+
+/* NAV LINKS rest a little lighter; on hover / focus they go to full black and a heavier
+   weight — no backplate. The rest value is a translucent black (0.78 keeps the labels above
+   4.5:1 on the palettes — re-measure if one gets darker). The label reserves its bold width
+   with a hidden copy (data-text), so the row does not shift when the weight changes. */
+.top-nav .top-nav-link { color: rgba(0, 0, 0, 0.78); transition: color 0.25s ease; }
+.top-nav .top-nav-link::before { display: none; } /* (the old chip; replaced by the fuzzy backplate below) */
+/* FUZZY WHITE BACKPLATE on hover / focus, for the nav's links and About: a white layer behind the
+   label, grown past it and blurred so its edges dissolve (the same as the Selected work button). */
+.pause-links a, .top-nav .top-nav-link { position: relative; isolation: isolate; }
+.pause-links a::before,
+.top-nav .top-nav-link::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: -6px -10px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pause-links a:hover::before,
+  .top-nav .top-nav-link:hover::before { opacity: 1; }
+}
+.pause-links a:focus-visible::before,
+.top-nav .top-nav-link:focus-visible::before { opacity: 1; }
+.top-nav .top-nav-label { display: inline-block; transition: font-weight 0.2s ease; }
+.top-nav .top-nav-label::after {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 500;
+}
+@media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } .top-nav .top-nav-link:hover .top-nav-label { font-weight: 500; } }
+.top-nav .top-nav-link:focus-visible { color: #000; }
+.top-nav .top-nav-link:focus-visible .top-nav-label { font-weight: 500; }
+
+/* A falling star: a four-point star at the origin of the element, and a thin line trailing
+   above it that fades to nothing. js/main.js moves it by transform and sets --len. */
+.commit-drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.commit-drop::before {
+  content: '';
+  position: absolute;
+  left: -0.75px;
+  bottom: 0;
+  width: 1.5px;
+  height: var(--len, 100px);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+}
+.commit-drop::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+}
+@media (prefers-reduced-motion: reduce) { .commit-drops { display: none; } }
+
+/* ---------- LOAD SEQUENCE (2026-12) ----------
+   On landing: the headline group arrives first (a soft rise and fade), then the top nav, the footer
+   line and the dot graph all fade in together. Only where motion is on (html.is-motion is set
+   pre-paint and withheld for reduced motion), and only opacity/translate, so nothing here fights the
+   elements' own transforms. Without JS or with reduced motion everything is simply there. */
+@keyframes pause-lead-in {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes pause-chrome-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* backwards, not both: a held translate would make the lead the line's containing block */
+html.is-motion .pause-lead { animation: pause-lead-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards; }
+html.is-motion .top-nav,
+html.is-motion .pause-meta,
+html.is-motion .pause .contact-commits { animation: pause-chrome-in 0.9s ease 1.2s both; }
+
+
+/* All widths: the nav reads [About / Contact]; Contact drops a menu with the email,
+   LinkedIn and GitHub (the centred link row is folded into it). */
+.top-nav-actions { display: flex; align-items: baseline; gap: 32px; justify-self: end; }
+.top-contact { position: relative; }
+.top-contact-menu {
+  position: absolute; top: calc(100% + 14px); right: 0;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  padding: 16px 20px; border-radius: 8px; white-space: nowrap;
+  background: rgba(251, 252, 248, 0.82);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  z-index: 96;
+}
+/* Same fade + slight scale as the Selected Work / About page, in and out. */
+.top-contact-menu {
+  transform-origin: top right;
+  opacity: 0; scale: 0.98; visibility: hidden;
+  transition:
+    opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.35s;
+}
+.top-contact-menu.is-open { opacity: 1; scale: 1; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .top-contact-menu { transition: none; scale: 1; } }
+.top-contact-menu a { color: var(--color-black); font-size: var(--size-sm); text-decoration: underline; text-underline-offset: 0.2em; }
+.top-nav > .pause-links { display: none; } /* folded into Contact at every width */
+
+
+/* DRAGGABLE CROSSING (desktop with a pointer, >1024): hover the intersection and drag it up to 80px each way;
+   the headline + button, the body and both lines follow (--pause-dx / --pause-dy, written by initCrosshair). */
+@media (min-width: 1024px) and (hover: hover) {
+  .pause-message, .pause-cta, .pause-aside-text { translate: var(--pause-dx, 0px) var(--pause-dy, 0px); }
+  .pause-aside::before { translate: var(--pause-dx, 0px) 0; }
+  .pause-handle {
+    position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+    cursor: grab; touch-action: none;
+  }
+  .pause-handle::after {
+    /* the favicon's four-point star */
+    content: ''; position: absolute; inset: 0; background: #000;
+    clip-path: polygon(50% 21.9%, 55.6% 41.3%, 78.1% 50%, 55.6% 58.8%, 50% 78.1%, 44.4% 58.8%, 21.9% 50%, 44.4% 41.3%);
+    opacity: 0; scale: 0.5; rotate: -45deg;
+    transition: opacity 0.25s ease, scale 0.3s cubic-bezier(0.33, 1, 0.68, 1), rotate 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .pause-handle:hover::after, .pause-handle.is-dragging::after { opacity: 1; scale: 1.25; rotate: 0deg; }
+  .pause-handle.is-dragging { cursor: grabbing; }
+  html.is-pause-dragging, html.is-pause-dragging * { cursor: grabbing !important; user-select: none; }
+}
+@media not all and (min-width: 1024px) { .pause-handle { display: none; } }
+
+
+/* LOAD: the lines draw towards each other. Each line grows in from both of its ends and the four tips meet at the
+   crossing. --pause-draw runs 0 -> 1 on .pause-inner (registered, so it can animate and be read by the masks). */
+@property --pause-draw { syntax: '<number>'; inherits: true; initial-value: 1; }
+@keyframes pause-draw { from { --pause-draw: 0; } to { --pause-draw: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.is-motion .pause-inner { animation: pause-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both; }
+}
+.pause-rule {
+  --cx: calc(var(--pause-ix, 50%) + var(--pause-dx, 0px));
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(var(--pause-draw) * var(--cx)), transparent calc(var(--pause-draw) * var(--cx)), transparent calc(100% - var(--pause-draw) * (100% - var(--cx))), #000 calc(100% - var(--pause-draw) * (100% - var(--cx))));
+          mask-image: linear-gradient(to right, #000 0, #000 calc(var(--pause-draw) * var(--cx)), transparent calc(var(--pause-draw) * var(--cx)), transparent calc(100% - var(--pause-draw) * (100% - var(--cx))), #000 calc(100% - var(--pause-draw) * (100% - var(--cx))));
+}
+@media (min-width: 1024px) {
+  .pause-aside::before {
+    --cy: calc(var(--pause-iy, 0px) + var(--pause-dy, 0px) + var(--page-gutter) - var(--pause-line-top));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--pause-draw) * var(--cy)), transparent calc(var(--pause-draw) * var(--cy)), transparent calc(100% - var(--pause-draw) * (100% - var(--cy))), #000 calc(100% - var(--pause-draw) * (100% - var(--cy))));
+            mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--pause-draw) * var(--cy)), transparent calc(var(--pause-draw) * var(--cy)), transparent calc(100% - var(--pause-draw) * (100% - var(--cy))), #000 calc(100% - var(--pause-draw) * (100% - var(--cy))));
+  }
+}
