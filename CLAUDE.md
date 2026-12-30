@@ -43,9 +43,10 @@ it replaced is in `archive/gradient-home-2026-12/`. Phone is not designed yet. T
 is gone from the page, so `scripts/update-github-commits.py` exits with "markers not found".
 **About** (Figma `639:171`) is a third view: address `#about`, markup `.landing-about`. Its
 photos are stand-ins. The old About dialog, with its Now / Past list, was removed (it is in the archived home).
-**Slides:** the views sit side by side, Home 1, Selected Work 2, About 3, Resume 4 (no view yet). Going to a higher
-one moves the content left, a lower one right; the top row stays put. `show()` in `index.html` sets `is-before` /
-`is-after`, `landing.css` ("THE VIEWS") does the movement. No slide with reduced motion or at 680px and below.
+**Changing view:** the old view fades out (0.2s), the new one fades in from a 16px blur (0.7s); the top row stays put.
+`show()` in `index.html` sets `is-off`, `landing.css` ("THE VIEWS") does the fade. Instant with reduced motion or at 680px
+and below. A sideways slide was built first and rejected by Jenna as distracting; don't bring it back. Resume will be
+the fourth view: add it to `VIEWS`.
 **Everything below about the hero, nav, Work, About and Contact sections describes older versions.**
 
 ## File Map

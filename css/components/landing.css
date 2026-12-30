@@ -84,17 +84,16 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 @media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
 .landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
-/* THE VIEWS sit side by side in reading order: home, Selected Work, About (Resume will be the fourth). The current one is on
-   screen, .is-before waits one screen to its left and .is-after one to its right, so changing view slides
-   the content while the top row stays put. The home view's small text in the top row moves with it (data-view).
-   The script in index.html sets the classes. Reduced motion: the same swap with no slide. */
+/* THE VIEWS share one screen: home, Selected Work, About (Resume will be the fourth). All but the current one
+   are .is-off. Changing view fades the old one out, then the new one in from a soft blur; the top row stays put,
+   apart from the home view's small text in it, which fades with home (data-view). Nothing moves sideways: a
+   slide was tried and rejected as distracting. The script in index.html sets the class. Reduced motion: an instant swap. */
 .landing-views {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   margin: 0 calc(var(--landing-gutter) * -1) -8px; /* out to the screen's edges, so nothing is cut at the margins */
-  overflow-x: clip;
 }
 .landing-view {
   grid-area: 1 / 1;
@@ -102,10 +101,9 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   min-height: 0;
   padding: 0 var(--landing-gutter) 8px;
 }
-.landing-view:is(.is-before, .is-after) { overflow: clip; /* a waiting view must not make this one scroll */ }
-.landing.is-sliding .landing-view { pointer-events: none; /* rows passing under a still pointer must not open */ }
-[data-view].is-before { transform: translateX(-100vw); visibility: hidden; }
-[data-view].is-after { transform: translateX(100vw); visibility: hidden; }
+.landing-view.is-off { overflow: clip; /* a waiting view must not make this one scroll */ }
+.landing.is-changing .landing-view { pointer-events: none; /* rows fading in under a still pointer must not open */ }
+[data-view].is-off { opacity: 0; filter: blur(16px); visibility: hidden; }
 
 .landing-home { display: flex; flex-direction: column; }
 .landing-bottom {
@@ -262,9 +260,10 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 
 @media (prefers-reduced-motion: no-preference) {
   .about-photos img { transition: filter 0.5s ease; }
-  /* visibility waits for the slide on the way out, and flips at once on the way in */
-  [data-view] { --slide: 0.7s; transition: transform var(--slide) cubic-bezier(0.65, 0, 0.2, 1), visibility 0s; }
-  [data-view]:is(.is-before, .is-after) { transition-delay: 0s, var(--slide); }
+  /* visibility waits for the fade on the way out, and flips at once on the way in */
+  /* in: 0.7s, starting once the old view is nearly gone, so the two never read as overlapping text. Out: 0.2s. */
+  [data-view] { transition: opacity 0.7s ease-out 0.12s, filter 0.7s ease-out 0.12s, visibility 0s; }
+  [data-view].is-off { transition: opacity 0.2s ease-out, filter 0.2s ease-out, visibility 0s 0.2s; }
   .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
   .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
 }
@@ -299,8 +298,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .landing-top > :nth-child(2) { grid-row: 2; }
   .landing-group > .landing-pair { margin-bottom: 0; }
   .landing-views { flex-shrink: 0; }
-  [data-view] { transition: none; }
-  [data-view]:is(.is-before, .is-after) { display: none; }
+  [data-view], [data-view].is-off { transition: none; }
+  [data-view].is-off { display: none; }
   .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
   .landing-work { display: flex; flex-direction: column-reverse; gap: 32px; }
   .landing-work { --work-title: 26px; }

@@ -155,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=a48903a5" />
+  <link rel="stylesheet" href="style.css?v=9ec9325e" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -244,7 +244,7 @@
           <a data-href="">Resume <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
         </nav>
       </div>
-      <!-- The views, side by side in this order. Changing view slides them; see THE VIEWS in landing.css. -->
+      <!-- The views share one screen, one shown at a time; see THE VIEWS in landing.css. -->
       <div class="landing-views">
       <div class="landing-view landing-home" data-view="home">
       <div class="landing-bottom">
@@ -259,7 +259,7 @@
       <!-- SELECTED WORK (Figma 639:42): the second view.
            A row expands on hover, tap or Enter (Figma 639:110, 192, 218, 271) and shows its image. "Read case
            study" is a link only where the page exists: the others park theirs in data-href, like Resume -->
-      <div class="landing-view landing-work is-after" id="work-view" data-view="work" inert>
+      <div class="landing-view landing-work is-off" id="work-view" data-view="work" inert>
         <h2 class="visually-hidden" id="work-heading" tabindex="-1">Selected Work</h2>
         <ol class="work-index" role="list">
           <li data-work="accessibility">
@@ -303,7 +303,7 @@
 
       <!-- ABOUT (Figma 639:171): the third view. The frame's three boxes are grey, so
            these photos are stand-ins until Jenna picks. -->
-      <div class="landing-view landing-about is-after" id="about-view" data-view="about" inert>
+      <div class="landing-view landing-about is-off" id="about-view" data-view="about" inert>
         <h2 class="visually-hidden" id="about-heading" tabindex="-1">About</h2>
         <div class="about-bio">
           <p>I’m a product designer based in Seattle. Over the last decade, I’ve designed products used by billions, shaping how people get things done, engage meaningfully with content through messaging, and foster communities.</p>
@@ -347,46 +347,32 @@
       };
       var view = null; // 'work', 'about', or null on the landing
 
-      // The slide. A view later in ORDER comes in from the right, an earlier one from the left. When Resume has
-      // a view, it goes last here and in VIEWS. The movement itself is a CSS transition (landing.css).
-      var ORDER = ['home', 'work', 'about'];
-      var panels = Array.prototype.slice.call(landing.querySelectorAll('[data-view]'));
+      // The change of view: the old one fades out and the new one fades in from a blur (CSS transitions in landing.css).
+      var panels = landing.querySelectorAll('[data-view]');
       var still = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 680px)');
       var shown = 'home';
-      var slideTimer;
+      var changeTimer;
       function settled() {
-        landing.classList.remove('is-sliding');
+        landing.classList.remove('is-changing');
         if (view !== 'work') expand(null); // once the list is out of sight
       }
       function show(name, animate) {
         if (name === shown) return;
-        var at = ORDER.indexOf(name);
-        var step = at > ORDER.indexOf(shown) ? 1 : -1;
-        // where the leaving view is now: 0, unless this interrupts a slide
-        var x = new DOMMatrix(getComputedStyle(landing.querySelector('.landing-view[data-view="' + shown + '"]')).transform).m41;
-        panels.forEach(function (el) {
-          var own = el.getAttribute('data-view');
-          el.style.transition = 'none';
-          // the two start side by side and on the same clock, even mid-slide, so they never drift apart
-          if (animate && own === shown) el.style.transform = 'translateX(' + x + 'px)';
-          if (animate && own === name) el.style.transform = 'translateX(' + (x + step * window.innerWidth) + 'px)';
-        });
-        landing.offsetWidth; // apply the starting points
-        panels.forEach(function (el) {
-          var i = ORDER.indexOf(el.getAttribute('data-view'));
-          var moves = animate && (i === at || i === ORDER.indexOf(shown));
-          if (moves) el.style.transition = el.style.transform = '';
-          el.classList.toggle('is-before', i < at);
-          el.classList.toggle('is-after', i > at);
-          el.inert = i !== at;
-        });
-        landing.offsetWidth;
-        panels.forEach(function (el) { el.style.transition = ''; });
         shown = name;
-        clearTimeout(slideTimer);
-        if (!animate) return settled();
-        landing.classList.add('is-sliding');
-        slideTimer = setTimeout(settled, 720); // --slide in landing.css
+        panels.forEach(function (el) {
+          var off = el.getAttribute('data-view') !== name;
+          if (!animate) el.style.transition = 'none';
+          el.classList.toggle('is-off', off);
+          el.inert = off;
+        });
+        clearTimeout(changeTimer);
+        if (!animate) {
+          landing.offsetWidth; // apply the swap before transitions come back
+          panels.forEach(function (el) { el.style.transition = ''; });
+          return settled();
+        }
+        landing.classList.add('is-changing');
+        changeTimer = setTimeout(settled, 820); // 0.12s + 0.7s in landing.css
       }
 
       function render(animate) {
@@ -429,7 +415,7 @@
       });
       window.addEventListener('popstate', function (e) {
         setProject(null);
-        render(!e.hasUAVisualTransition); // a trackpad swipe that the browser already animated doesn't slide twice
+        render(!e.hasUAVisualTransition); // a trackpad swipe that the browser already animated doesn't animate twice
       });
 
       // One row is open at a time. A mouse opens a row by pointing at it and closes it by leaving the list;
