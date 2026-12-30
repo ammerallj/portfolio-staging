@@ -539,7 +539,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 }
 .pause { transition: color 0.9s ease, opacity 0.35s ease; }
 html.is-portfolio-open .pause { opacity: 0; } /* the home's type and lines would show through the email pill's hole */
-html.is-portfolio-open, html.is-about-open { overflow: hidden; } /* the home underneath does not scroll */
+html.is-portfolio-open { overflow: hidden; } /* the home underneath does not scroll */
 html.is-portfolio-open .portfolio-page:not(.about-page),
 .portfolio-page.is-open {
   opacity: 1;
@@ -782,133 +782,6 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 @media (hover: hover) { .portfolio-back:hover svg { translate: -2px 0; } }
 @media (prefers-reduced-motion: reduce) { .portfolio-back svg { transition: none; } }
 
-
-/* ABOUT PAGE — the same white page as Selected Work (.portfolio-page), opened by the
-   nav's About item. Title left, the bio / facts / photo as one column on the right,
-   the last four of the twelve columns (the width Selected Work's list takes). The page
-   scrolls when the content is taller than the window; short content centres. */
-.about-modal-inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--gap-group);
-  align-content: start;
-  min-height: 100%;
-  padding-block: calc(var(--page-gutter) + 52px);
-}
-.about-modal-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-group);
-  min-width: 0;
-}
-.about-modal-inner .portfolio-title { grid-row: 1; grid-column: 1; }
-.about-modal-photos { grid-row: 2; grid-column: 1; }
-.about-modal-content { grid-row: 3; grid-column: 1; }
-.about-modal-body { display: flex; flex-direction: column; gap: var(--gap-content); }
-.about-modal-body p { margin: 0; font-size: var(--size-base); line-height: 1.45; color: var(--color-black); }
-.about-modal-facts { margin: 0; display: flex; flex-direction: column; gap: var(--gap-content); }
-.about-modal-facts-row {
-  display: grid;
-  grid-template-columns: 4.5em minmax(0, 1fr);
-  column-gap: var(--gap-content);
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.15);
-  font-size: var(--size-sm);
-  line-height: 1.4;
-}
-.about-modal-facts dt { grid-column: 1; grid-row: 1 / span 3; color: rgba(0, 0, 0, 0.45); }
-.about-modal-facts dd { grid-column: 2; margin: 0 0 8px; display: flex; flex-direction: column; }
-.about-modal-facts dd span:last-child { color: rgba(0, 0, 0, 0.7); }
-.about-modal-photos {
-  display: flex;
-  gap: 12px;
-  container-type: inline-size;
-  /* about the height of three 4:5 tiles, fixed so a hovered tile can change width without changing height */
-  aspect-ratio: 1.9 / 1;
-}
-.about-modal-photos figure {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 4px;
-  transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1);
-}
-/* The photo itself never changes size or position: it is a fixed box (as wide as a tile gets
-   on hover) centred in its tile, so growing the tile only widens the crop window onto it. */
-.about-modal-photos img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  display: block;
-  width: 54cqw;
-  height: 100%;
-  object-fit: cover;
-}
-/* The portrait is shown smaller than a full hover-width tile, so its beige wall carries on
-   behind it (a left-to-right match of the wall's tone) and the photo's sides feather into it. */
-.about-modal-portrait { background: linear-gradient(to right, #cdc1b4, #e8e2da); }
-.about-modal-portrait img {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-/* Black and white at rest (a crisp, slightly high-contrast mono); full colour returns on hover.
-   On the figure, so the portrait's beige wall goes grey with the photo. Touch has no hover, so it
-   stays mono there. */
-.about-modal-photos figure {
-  filter: grayscale(1) brightness(1.02) contrast(1.2); /* rich blacks, detail kept in dark hair */
-  transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1), filter 0.5s ease;
-}
-.about-modal-photos figure:hover { filter: none; }
-/* A slight film grain over each photo: fine monochrome noise, soft-light so it only roughens
-   the tones instead of greying them. It is part of the figure, so it fades with the colour. */
-.about-modal-photos figure { position: relative; }
-.about-modal-photos figure::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-}
-@media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
-/* Hover (mouse only): the tile under the pointer widens and the other two give way. */
-@media (hover: hover) {
-  .about-modal-photos figure:hover { flex-grow: 1.45; }
-}
-@media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
-@media (min-width: 769px) {
-  .about-modal-inner {
-    grid-template-columns: minmax(0, 1fr) calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
-    align-content: normal;
-    align-items: start;
-    column-gap: 64px;
-    grid-template-rows: auto minmax(0, 1fr);
-    height: 100%;
-    min-height: 0;
-  }
-  /* Left side (title + photos) stays put; the right side scrolls on its own. */
-  .about-page .portfolio-scroll { overflow: hidden; }
-  .about-modal-content {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    align-self: stretch;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-    /* run the scroller out to the page's edges so text slides off cleanly under the top and bottom */
-    margin-block: calc(-1 * (var(--page-gutter) + 52px));
-    padding-block: calc(var(--page-gutter) + 52px);
-  }
-  .about-modal-content::-webkit-scrollbar { display: none; }
-  .about-modal-inner { grid-template-rows: auto 1fr; }
-}
 
 /* Ink is black everywhere on the gradient (measured >= 4.5:1 against the field at
    1440x900); the headline carries a hairline light keyline outside the glyphs. */
