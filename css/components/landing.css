@@ -34,7 +34,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   color: #000;
   font-family: 'Geist', 'Inter', system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(16px, 0.9vw, 22px);
+  /* 14, a step under the frame's 16 (Jenna, 2026-12-30: 16 read too big in the browser). Grows only past 1920. */
+  font-size: clamp(14px, 0.73vw, 18px);
   line-height: 1.3;
 }
 .landing p { max-width: none; margin: 0; }
@@ -47,7 +48,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .landing-group { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .landing-group--end { align-items: flex-end; text-align: right; white-space: nowrap; }
-.landing-pair { line-height: 1.5; }
+.landing-pair { line-height: max(24px, 1.5em); } /* 24 keeps the stacked links' targets apart */
 .landing-pair > * { display: block; width: fit-content; }
 
 .landing a, .landing button {
