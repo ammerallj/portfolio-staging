@@ -68,7 +68,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   text-underline-offset: 0.25em;
   cursor: pointer;
 }
-@media (hover: hover) { .landing a:hover, .landing button:hover { text-decoration: underline; } }
+.landing a:not([href]) { cursor: default; }
+@media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
 .landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
 .landing-bottom {

@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=258a8c06" />
+  <link rel="stylesheet" href="style.css?v=124fdea3" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -254,6 +254,9 @@
         <nav class="landing-group landing-group--end" aria-label="Site navigation">
           <button type="button" data-portfolio-open aria-controls="portfolio-page" aria-expanded="false">Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
           <button type="button" data-about-toggle aria-controls="about-page" aria-expanded="false">About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+          <!-- Resume has no file yet, so it is not a link. When the PDF arrives, rename data-href to href with
+               its path, and add target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in new tab)". -->
+          <a data-href="">Resume <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
         </nav>
       </div>
       <div class="landing-bottom">

@@ -1,22 +1,22 @@
 /* style.css - Master Compiler */
-/* NOTE: keep the ?v= on each @import in sync with the style.css?v=258a8c06 in
+/* NOTE: keep the ?v= on each @import in sync with the style.css?v=124fdea3 in
    index.html. Browsers cache @import URLs independently, so bumping only the
    <link> does NOT refetch these component files — the version must be on the
    imports too. */
-@import url('css/components/global.css?v=258a8c06');
-@import url('css/components/header.css?v=258a8c06');
-@import url('css/components/hero.css?v=258a8c06');
-@import url('css/components/sections.css?v=258a8c06');
-@import url('css/components/footer.css?v=258a8c06');
-@import url('css/components/project-overview.css?v=258a8c06');
-@import url('css/components/mobile-menu.css?v=258a8c06');
-@import url('css/components/jennaos.css?v=258a8c06');
+@import url('css/components/global.css?v=124fdea3');
+@import url('css/components/header.css?v=124fdea3');
+@import url('css/components/hero.css?v=124fdea3');
+@import url('css/components/sections.css?v=124fdea3');
+@import url('css/components/footer.css?v=124fdea3');
+@import url('css/components/project-overview.css?v=124fdea3');
+@import url('css/components/mobile-menu.css?v=124fdea3');
+@import url('css/components/jennaos.css?v=124fdea3');
 
 /* ALWAYS LAST: Media breakpoints override desktop styles */
-@import url('css/components/responsive.css?v=258a8c06');
+@import url('css/components/responsive.css?v=124fdea3');
 
 /* The Selected Work and About dialogs (and the retired gradient home). */
-@import url('css/components/paused.css?v=258a8c06');
+@import url('css/components/paused.css?v=124fdea3');
 
 /* The landing page: one full-height screen. */
-@import url('css/components/landing.css?v=258a8c06');
+@import url('css/components/landing.css?v=124fdea3');
