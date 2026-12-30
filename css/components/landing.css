@@ -261,9 +261,9 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 @media (prefers-reduced-motion: no-preference) {
   .about-photos img { transition: filter 0.5s ease; }
   /* visibility waits for the fade on the way out, and flips at once on the way in */
-  /* in: 0.7s, starting once the old view is nearly gone, so the two never read as overlapping text. Out: 0.2s. */
-  [data-view] { transition: opacity 0.7s ease-out 0.12s, filter 0.7s ease-out 0.12s, visibility 0s; }
-  [data-view].is-off { transition: opacity 0.2s ease-out, filter 0.2s ease-out, visibility 0s 0.2s; }
+  /* in: 0.35s, starting once the old view is nearly gone, so the two never read as overlapping text. Out: 0.12s. */
+  [data-view] { transition: opacity 0.35s ease-out 0.08s, filter 0.35s ease-out 0.08s, visibility 0s; }
+  [data-view].is-off { transition: opacity 0.12s ease-out, filter 0.12s ease-out, visibility 0s 0.12s; }
   .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
   .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
 }
