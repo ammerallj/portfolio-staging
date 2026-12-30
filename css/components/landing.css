@@ -66,7 +66,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 .landing-top > :nth-child(3) { grid-column: 9 / -1; }
 .landing-group { display: flex; flex-direction: column; align-items: flex-start; }
 .landing-group--end { align-items: flex-end; text-align: right; }
-.landing-group > .landing-pair { margin-top: 24px; }
+.landing-group > .landing-pair { margin: 24px 0 -24px; /* hangs below the row, so the row is the same height in every view */ }
 .landing-pair > * { display: block; width: fit-content; }
 
 .landing a, .landing button {
@@ -84,7 +84,32 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 @media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
 .landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
+/* THE VIEWS sit side by side in reading order: home, Selected Work, About (Resume will be the fourth). The current one is on
+   screen, .is-before waits one screen to its left and .is-after one to its right, so changing view slides
+   the content while the top row stays put. The home view's small text in the top row moves with it (data-view).
+   The script in index.html sets the classes. Reduced motion: the same swap with no slide. */
+.landing-views {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  margin: 0 calc(var(--landing-gutter) * -1) -8px; /* out to the screen's edges, so nothing is cut at the margins */
+  overflow-x: clip;
+}
+.landing-view {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 var(--landing-gutter) 8px;
+}
+.landing-view:is(.is-before, .is-after) { overflow: clip; /* a waiting view must not make this one scroll */ }
+.landing.is-sliding .landing-view { pointer-events: none; /* rows passing under a still pointer must not open */ }
+[data-view].is-before { transform: translateX(-100vw); visibility: hidden; }
+[data-view].is-after { transform: translateX(100vw); visibility: hidden; }
+
+.landing-home { display: flex; flex-direction: column; }
 .landing-bottom {
+  margin-top: auto;
   align-items: last baseline;
   padding-top: calc(var(--landing-gutter) * 0.75);
   border-top: 1px solid var(--landing-ink);
@@ -104,13 +129,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .landing-updated { grid-column: 1 / 4; grid-row: 1; }
 
-/* SELECTED WORK (Figma 639:42): .is-work swaps the lower part of the screen for the project list and
-   its image. Margins and small type are the landing's (32 / 14), not the frame's older 48 / 16. */
-.landing-work { display: none; }
-.landing:is(.is-work, .is-about) :is(.landing-bottom, .landing-pair) { display: none; }
-.landing.is-work .landing-work {
-  flex: 1 1 auto;
-  min-height: 0;
+/* SELECTED WORK (Figma 639:42): the second view, the project list and its image. Margins and small type are the landing's (32 / 14), not the frame's older 48 / 16. */
+.landing-work {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
@@ -163,7 +183,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   grid-template-rows: 0fr;
   visibility: hidden;
 }
-.work-more > div { min-height: 0; overflow: hidden; }
+.work-more > div { position: relative; min-height: 0; overflow: hidden; }
 .is-open > .work-more { grid-template-rows: 1fr; visibility: visible; }
 .landing .work-more p { margin: 0; font-weight: 400; text-wrap: pretty; }
 .landing .work-more .work-meta {
@@ -203,13 +223,10 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .work-frame img.is-active { opacity: 1; visibility: visible; transition-delay: 0s; }
 
-/* ABOUT (Figma 639:171): .is-about. The bio on columns 1-4, the photos on 6-9 and 10-12, the last paragraph
+/* ABOUT (Figma 639:171): the third view. The bio on columns 1-4, the photos on 6-9 and 10-12, the last paragraph
    under the large photo. Text takes its own height and the photos take whatever is left, so the screen never
    scrolls. Margins and small type are the landing's, as in Selected Work. */
-.landing-about { display: none; }
-.landing.is-about .landing-about {
-  flex: 1 1 auto;
-  min-height: 0;
+.landing-about {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr) auto;
@@ -245,11 +262,11 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 
 @media (prefers-reduced-motion: no-preference) {
   .about-photos img { transition: filter 0.5s ease; }
-  .landing.is-about .landing-about,
-  .landing.is-work .landing-work { animation: landing-swap 0.35s ease; }
+  /* visibility waits for the slide on the way out, and flips at once on the way in */
+  [data-view] { --slide: 0.7s; transition: transform var(--slide) cubic-bezier(0.65, 0, 0.2, 1), visibility 0s; }
+  [data-view]:is(.is-before, .is-after) { transition-delay: 0s, var(--slide); }
   .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
   .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
-  @keyframes landing-swap { from { opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .work-frame img { transition: none; } }
 
@@ -257,7 +274,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
    row is sized for one open project (four titles, 72px of text, its gaps), so the image never resizes. */
 @media (orientation: portrait) {
   .landing-work { --work-title: clamp(32px, 5.2vw, 64px); }
-  .landing.is-work .landing-work {
+  .landing-work {
     grid-template-rows: minmax(0, 1fr) calc(5.68 * var(--work-title) + 10 * var(--work-pad) + 77px);
     row-gap: 32px;
   }
@@ -268,7 +285,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .about-photos { grid-column: 1 / -1; }
   .about-bio { grid-column: 1 / 8; grid-row: 2; }
   .landing .about-away { grid-column: 8 / -1; margin-top: -5px; }
-  .landing.is-about .landing-about { row-gap: 32px; }
+  .landing-about { row-gap: 32px; }
   .about-photos { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .about-photos img { grid-column: 8 / -1; }
   .about-photos img:first-child { grid-column: 1 / 8; }
@@ -280,12 +297,16 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .landing-top { grid-template-columns: minmax(0, 1fr) auto; row-gap: 32px; }
   .landing-top > :nth-child(n) { grid-column: auto; }
   .landing-top > :nth-child(2) { grid-row: 2; }
+  .landing-group > .landing-pair { margin-bottom: 0; }
+  .landing-views { flex-shrink: 0; }
+  [data-view] { transition: none; }
+  [data-view]:is(.is-before, .is-after) { display: none; }
   .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
-  .landing.is-work .landing-work { flex: none; display: flex; flex-direction: column-reverse; gap: 32px; }
+  .landing-work { display: flex; flex-direction: column-reverse; gap: 32px; }
   .landing-work { --work-title: 26px; }
   .work-index { align-self: stretch; }
   .work-figure { container-type: normal; }
   .work-frame { width: 100%; }
-  .landing.is-about .landing-about { flex: none; display: flex; flex-direction: column; gap: 32px; }
+  .landing-about { display: flex; flex-direction: column; gap: 32px; }
   .about-photos { height: 100vw; }
 }

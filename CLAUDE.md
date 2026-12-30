@@ -34,15 +34,18 @@ how they overwrite each other's work. `.claude/settings.json` sets
 Built from Figma `8Gznm4LComguDcEPkzbcGb` / `639:15`. Markup is `section.landing` in `index.html`,
 styles in `css/components/landing.css` (imported last), fonts self-hosted in `fonts/` (Geist 400, 500 and 700, Geist
 Serif 400, OFL). `paused.css` still styles the case-study dialog.
-**Selected Work** (Figma `639:42`) is a second state of the same screen, not a page: `.landing.is-work`, address
+**Selected Work** (Figma `639:42`) is a second view of the same screen, not a page: address
 `#selected-work`, markup `.landing-work`, styles in `landing.css`. Rows expand on hover, tap or Enter. "Read case
 study" is an `<a data-project>` where the page exists (opens over the list in an iframe with `?embed=1`); the
 others park theirs in `data-href`. The earlier five-item list with
 descriptions is in the archive below. `work/AI-conversation.html` still exists but nothing links to it. The gradient home
 it replaced is in `archive/gradient-home-2026-12/`. Phone is not designed yet. The GitHub graph
 is gone from the page, so `scripts/update-github-commits.py` exits with "markers not found".
-**About** (Figma `639:171`) is a third state: `.landing.is-about`, address `#about`, markup `.landing-about`. Its
+**About** (Figma `639:171`) is a third view: address `#about`, markup `.landing-about`. Its
 photos are stand-ins. The old About dialog, with its Now / Past list, was removed (it is in the archived home).
+**Slides:** the views sit side by side, Home 1, Selected Work 2, About 3, Resume 4 (no view yet). Going to a higher
+one moves the content left, a lower one right; the top row stays put. `show()` in `index.html` sets `is-before` /
+`is-after`, `landing.css` ("THE VIEWS") does the movement. No slide with reduced motion or at 680px and below.
 **Everything below about the hero, nav, Work, About and Contact sections describes older versions.**
 
 ## File Map
