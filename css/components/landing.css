@@ -10,6 +10,12 @@
   font-weight: 500;
   font-display: swap;
 }
+@font-face { /* the text inside an expanded project */
+  font-family: 'Geist';
+  src: url('../../fonts/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 @font-face { /* the current page in the nav */
   font-family: 'Geist';
   src: url('../../fonts/Geist-Bold.woff2') format('woff2');
@@ -113,33 +119,62 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .landing [aria-current="page"] { font-weight: 700; }
 
-.work-index {
+.landing-work {
   /* 48px at 1440: the longest title fills the six columns, so it tracks the width */
   --work-title: min(max(24px, 3.3333vw), 6.5svh);
+  --work-pad: min(20px, 2.2svh);
+  --work-dim: #5c4a4d; /* ink at 70% on the pink */
+}
+.work-index {
   grid-column: 1 / 7;
   align-self: end;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--landing-ink);
 }
-.work-index li { margin: 0; border-top: 1px solid var(--landing-ink); }
-.landing .work-index :is(a, button) {
+.work-index li {
+  margin: 0;
+  color: var(--landing-ink);
+  border-top: 1px solid var(--landing-ink);
+}
+.work-index li:last-child { border-bottom: 1px solid var(--landing-ink); }
+/* With a row open, the other rows and their lines step back; the open row's own two lines stay dark. */
+.work-index.has-open li:not(.is-open) { color: var(--work-dim); border-color: var(--work-dim); }
+.work-index.has-open .is-open + li { border-top-color: var(--landing-ink); }
+
+.landing .work-index button {
   display: block;
   width: 100%;
-  padding-block: min(20px, 2.2svh);
-  color: var(--landing-ink);
+  padding-block: var(--work-pad);
+  color: inherit;
   font-family: 'Geist Serif', 'PT Serif', Georgia, serif;
   font-size: var(--work-title);
   font-weight: 400;
   line-height: 1.42;
   letter-spacing: -0.012em;
   text-align: left;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
 }
-.landing .work-index button:hover { text-decoration: none; } /* only a project that opens is underlined */
-.landing .work-index :is(a, button):focus-visible { outline-offset: -2px; }
+.landing .work-index button:hover { text-decoration: none; }
+.landing .work-index button:focus-visible { outline-offset: -2px; }
+
+/* One row opens as another closes on the same curve, so the list's height holds and rows never slip out
+   from under the pointer. Closed text is hidden, not just clipped, so Tab skips its link. */
+.work-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.work-more > div { min-height: 0; overflow: hidden; }
+.is-open > .work-more { grid-template-rows: 1fr; visibility: visible; }
+.landing .work-more p { margin: 0; font-weight: 400; text-wrap: pretty; }
+.landing .work-more .work-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: var(--work-pad);
+}
+.landing .work-more a { color: inherit; font-weight: 400; }
+.landing .work-more a:focus-visible { outline-offset: -2px; }
 
 /* The largest 4:5 frame its space allows, on the bottom right corner. */
 .work-figure {
@@ -171,14 +206,21 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 
 @media (prefers-reduced-motion: no-preference) {
   .landing.is-work .landing-work { animation: landing-swap 0.35s ease; }
+  .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
+  .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
   @keyframes landing-swap { from { opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .work-frame img { transition: none; } }
 
-/* Upright tablets: half the width is too narrow for the titles, so the image sits above the list. */
+/* Upright tablets: half the width is too narrow for the titles, so the image sits above the list. The list's
+   row is sized for one open project (four titles, 72px of text, its gaps), so the image never resizes. */
 @media (orientation: portrait) {
-  .landing.is-work .landing-work { grid-template-rows: minmax(0, 1fr) auto; row-gap: 32px; }
-  .work-index { --work-title: clamp(32px, 5.2vw, 64px); grid-column: 1 / -1; grid-row: 2; }
+  .landing-work { --work-title: clamp(32px, 5.2vw, 64px); }
+  .landing.is-work .landing-work {
+    grid-template-rows: minmax(0, 1fr) calc(5.68 * var(--work-title) + 10 * var(--work-pad) + 77px);
+    row-gap: 32px;
+  }
+  .work-index { grid-column: 1 / -1; grid-row: 2; }
   .work-figure { grid-column: 1 / -1; grid-row: 1; }
 }
 
@@ -190,7 +232,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .landing-top > :nth-child(2) { grid-row: 2; }
   .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
   .landing.is-work .landing-work { flex: none; display: flex; flex-direction: column-reverse; gap: 32px; }
-  .work-index { --work-title: 26px; align-self: stretch; }
+  .landing-work { --work-title: 26px; }
+  .work-index { align-self: stretch; }
   .work-figure { container-type: normal; }
   .work-frame { width: 100%; }
 }

@@ -155,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=d34ceaa6" />
+  <link rel="stylesheet" href="style.css?v=bb827181" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -253,15 +253,39 @@
       </div>
 
       <!-- SELECTED WORK (Figma 639:42): the same screen with its lower part swapped (.landing.is-work).
-           Pointing at, focusing or tapping a project shows its image. A project with a page is a link
-           (data-project); one without is a button until its page exists. -->
+           A row expands on hover, tap or Enter (Figma 639:110, 192, 218, 271) and shows its image. "Read case
+           study" is a link only where the page exists: the others park theirs in data-href, like Resume -->
       <div class="landing-work" id="work-view">
         <h2 class="visually-hidden" id="work-heading" tabindex="-1">Selected Work</h2>
         <ol class="work-index" role="list">
-          <li><button type="button" data-work="accessibility" aria-pressed="true"><span>01</span> Accessibility at Meta</button></li>
-          <li><a href="work/facebook-messaging.html" data-work="sharing" data-project><span>02</span> Facebook Private Sharing</a></li>
-          <li><button type="button" data-work="loop" aria-pressed="false"><span>03</span> Microsoft Loop</button></li>
-          <li><button type="button" data-work="office" aria-pressed="false"><span>04</span> Modernizing Office 365</button></li>
+          <li data-work="accessibility">
+            <button type="button" aria-expanded="false" aria-controls="work-accessibility">01 Accessibility at Meta</button>
+            <div class="work-more" id="work-accessibility"><div>
+              <p>Established shared accessibility practices and AI-assisted workflows for product teams, making features and support easier for people with disabilities to find.</p>
+              <p class="work-meta"><span>2023–2026</span> <a data-href="">Read case study<span class="visually-hidden">: Accessibility at Meta</span> <span aria-hidden="true">&#8599;&#xFE0E;</span></a></p>
+            </div></div>
+          </li>
+          <li data-work="sharing">
+            <button type="button" aria-expanded="false" aria-controls="work-sharing">02 Facebook Private Sharing</button>
+            <div class="work-more" id="work-sharing"><div>
+              <p>Led a broader effort to unify fragmented messaging entry points from redesigning what happens after a private share.</p>
+              <p class="work-meta"><span>2023</span> <a href="work/facebook-messaging.html" data-project>Read case study<span class="visually-hidden">: Facebook Private Sharing</span> <span aria-hidden="true">&#8599;&#xFE0E;</span></a></p>
+            </div></div>
+          </li>
+          <li data-work="loop">
+            <button type="button" aria-expanded="false" aria-controls="work-loop">03 Microsoft Loop</button>
+            <div class="work-more" id="work-loop"><div>
+              <p>Designed the early brand identity and interaction model for collaborative content that syncs across Teams, Outlook and the new workspace Loop.</p>
+              <p class="work-meta"><span>2022</span> <a data-href="">Read case study<span class="visually-hidden">: Microsoft Loop</span> <span aria-hidden="true">&#8599;&#xFE0E;</span></a></p>
+            </div></div>
+          </li>
+          <li data-work="office">
+            <button type="button" aria-expanded="false" aria-controls="work-office">04 Modernizing Office 365</button>
+            <div class="work-more" id="work-office"><div>
+              <p>Developed UI toolkits and applied Fluent 1.0 design language for shared app shell and shared surfaces across Word, Excel, PowerPoint and UI.</p>
+              <p class="work-meta"><span>2017–2020</span> <a data-href="">Read case study<span class="visually-hidden">: Modernizing Office 365</span> <span aria-hidden="true">&#8599;&#xFE0E;</span></a></p>
+            </div></div>
+          </li>
         </ol>
         <!-- 4:5 frame. Office 365 has no image yet, so it shows the frame's grey. -->
         <div class="work-figure">
@@ -351,6 +375,7 @@
       function goHome() {
         history.pushState(null, '', location.pathname + location.search);
         render();
+        expand(null);
         openBtn.focus({ preventScroll: true });
       }
       openBtn.addEventListener('click', function () {
@@ -367,18 +392,37 @@
       window.addEventListener('popstate', function () { setProject(null); render(); });
       render();
 
-      // The image follows the project being pointed at, focused or tapped, and stays on the last one.
-      var items = landing.querySelectorAll('[data-work]');
+      // One row is open at a time. A mouse opens a row by pointing at it and closes it by leaving the list;
+      // touch and keyboard toggle it. The image stays on the last row opened.
+      var list = landing.querySelector('.work-index');
+      var rows = list.querySelectorAll('[data-work]');
       var images = landing.querySelectorAll('[data-work-image]');
-      function show(item) {
-        var id = item.getAttribute('data-work');
-        images.forEach(function (img) { img.classList.toggle('is-active', img.getAttribute('data-work-image') === id); });
-        items.forEach(function (el) { if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', el === item ? 'true' : 'false'); });
-      }
-      items.forEach(function (item) {
-        ['pointerenter', 'focus', 'click'].forEach(function (type) {
-          item.addEventListener(type, function () { show(item); });
+      function expand(row) {
+        list.classList.toggle('has-open', !!row);
+        rows.forEach(function (el) {
+          el.classList.toggle('is-open', el === row);
+          el.querySelector('button').setAttribute('aria-expanded', el === row ? 'true' : 'false');
         });
+        if (row) images.forEach(function (img) {
+          img.classList.toggle('is-active', img.getAttribute('data-work-image') === row.getAttribute('data-work'));
+        });
+      }
+      var pointer = '';
+      list.addEventListener('pointerdown', function (e) { pointer = e.pointerType; });
+      rows.forEach(function (row) {
+        row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') expand(row); });
+        row.querySelector('button').addEventListener('click', function (e) {
+          if (e.detail && pointer === 'mouse') { // already open from pointing at it, so the title opens the case study
+            expand(row);
+            var link = row.querySelector('[data-project]');
+            if (link) setProject(link);
+          } else expand(row.classList.contains('is-open') ? null : row); // detail is 0 for a key press
+        });
+      });
+      list.addEventListener('pointerleave', function (e) {
+        // stays open under an open case study, and while the keyboard is in it
+        if (e.pointerType !== 'mouse' || page.classList.contains('is-open') || list.querySelector(':focus-visible')) return;
+        expand(null);
       });
 
       // A project with a page opens over the list in a frame (its ?embed mode hides the site chrome).
