@@ -45,8 +45,9 @@ is gone from the page, so `scripts/update-github-commits.py` exits with "markers
 photos are stand-ins. The old About dialog, with its Now / Past list, was removed (it is in the archived home).
 **Changing view:** the old view fades out (0.12s), the new one fades in from a 16px blur (0.35s; 0.7s was too slow for Jenna); the top row stays put.
 `show()` in `index.html` sets `is-off`, `landing.css` ("THE VIEWS") does the fade. Instant with reduced motion or at 680px
-and below. A sideways slide was built first and rejected by Jenna as distracting; don't bring it back. Resume will be
-the fourth view: add it to `VIEWS`.
+and below. A sideways slide was built first and rejected by Jenna as distracting; don't bring it back.
+**Experience** (Figma `651:8145`) is the fourth view, the resume: address `#experience`, markup `.landing-experience`.
+Its Download resume button is parked in `data-href` until the PDF exists.
 **Everything below about the hero, nav, Work, About and Contact sections describes older versions.**
 
 ## File Map

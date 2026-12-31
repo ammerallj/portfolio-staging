@@ -155,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6e4eac41" />
+  <link rel="stylesheet" href="style.css?v=d913b8d1" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -239,9 +239,7 @@
         <nav class="landing-group landing-group--end" aria-label="Site navigation">
           <button type="button" data-work-open>Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
           <button type="button" data-about-open>About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
-          <!-- Resume has no file yet, so it is not a link. When the PDF arrives, rename data-href to href with
-               its path, and add target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in new tab)". -->
-          <a data-href="">Resume <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
+          <button type="button" data-experience-open>Experience <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
         </nav>
       </div>
       <!-- The views share one screen, one shown at a time; see THE VIEWS in landing.css. -->
@@ -258,7 +256,7 @@
 
       <!-- SELECTED WORK (Figma 639:42): the second view.
            A row expands on hover, tap or Enter (Figma 639:110, 192, 218, 271) and shows its image. "Read case
-           study" is a link only where the page exists: the others park theirs in data-href, like Resume -->
+           study" is a link only where the page exists: the others park theirs in data-href. -->
       <div class="landing-view landing-work is-off" id="work-view" data-view="work" inert>
         <h2 class="visually-hidden" id="work-heading" tabindex="-1">Selected Work</h2>
         <ol class="work-index" role="list">
@@ -317,6 +315,49 @@
         </div>
         <p class="about-away">Away from the screen, you’ll usually find me spending time with my velcro dachshund (Maeve), planning my next weekend escape, or wandering through art exhibitions. I’ve also found an unexpected appreciation for the quirks of running a small community since joining my condominium association’s board.</p>
       </div>
+
+      <!-- EXPERIENCE (Figma 651:8145): the fourth view, the resume. The PDF doesn't exist yet, so Download resume
+           is not a link: when it arrives, rename data-href to href with its path and add the download attribute. -->
+      <div class="landing-view landing-experience is-off" id="experience-view" data-view="experience" inert>
+        <p class="xp-download"><a data-href="">Download resume</a></p>
+        <section class="xp-block xp-jobs" aria-labelledby="experience-heading">
+          <h2 id="experience-heading" tabindex="-1">Experience</h2>
+          <div class="xp-job">
+            <div>
+              <h3>Meta / 2022–2026</h3>
+              <p>Senior Product Designer</p>
+            </div>
+            <ul role="list">
+              <li><h4>Central Accessibility</h4><p>Led accessibility tooling, guidance, and education for product teams.</p></li>
+              <li><h4>Facebook Messaging &amp; Private Sharing</h4><p>Improved conversation continuity across Facebook and Messenger.</p></li>
+              <li><h4>Facebook Groups</h4><p>Simplified group navigation and expanded Community Chats discovery.</p></li>
+            </ul>
+          </div>
+          <div class="xp-job">
+            <div>
+              <h3>Microsoft / 2017–2022</h3>
+              <p>UX Designer</p>
+            </div>
+            <ul role="list">
+              <li><h4>Microsoft Loop</h4><p>Defined the identity and behavior of live collaborative components across apps.</p></li>
+              <li><h4>Microsoft 365</h4><p>Modernized ribbons and command surfaces through Fluent Design.</p></li>
+            </ul>
+          </div>
+        </section>
+        <div class="xp-side">
+          <section class="xp-block" aria-labelledby="education-heading">
+            <h2 id="education-heading">Education &amp; Certification</h2>
+            <ul role="list">
+              <li><h3 class="xp-name">Rochester Institute of Technology</h3><p>BFA, New Media Design</p></li>
+              <li><h3 class="xp-name">IAAP</h3><p>Certified Professional in Accessibility Core Competencies (CPACC)</p></li>
+            </ul>
+          </section>
+          <section class="xp-block xp-capabilities" aria-labelledby="capabilities-heading">
+            <h2 id="capabilities-heading">Capabilities</h2>
+            <p><span>Cross-product interaction design ·</span> <span>Product foundations ·</span> <span>Workflow simplification ·</span> <span>Accessibility strategy ·</span> <span>Design enablement ·</span> <span>Cross-functional alignment</span></p>
+          </section>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -333,8 +374,8 @@
 
 
   <script>
-    // SELECTED WORK and ABOUT: two more views of the same screen, each with its own address (#selected-work,
-    // #about), so the browser's Back button works and Escape and the name at the top left return to the landing.
+    // SELECTED WORK, ABOUT and EXPERIENCE: three more views of the same screen, each with its own address
+    // (#selected-work, #about, #experience), so the browser's Back button works and Escape and the name at the top left return to the landing.
     (function () {
       var landing = document.querySelector('.landing');
       var home = document.querySelector('[data-home]');
@@ -343,9 +384,10 @@
       if (!landing || !page) return;
       var VIEWS = {
         work: { hash: '#selected-work', btn: landing.querySelector('[data-work-open]') },
-        about: { hash: '#about', btn: landing.querySelector('[data-about-open]') }
+        about: { hash: '#about', btn: landing.querySelector('[data-about-open]') },
+        experience: { hash: '#experience', btn: landing.querySelector('[data-experience-open]') }
       };
-      var view = null; // 'work', 'about', or null on the landing
+      var view = null; // 'work', 'about', 'experience', or null on the landing
 
       // The change of view: the old one fades out and the new one fades in from a blur (CSS transitions in landing.css).
       var panels = landing.querySelectorAll('[data-view]');

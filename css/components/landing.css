@@ -84,7 +84,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 @media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
 .landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
-/* THE VIEWS share one screen: home, Selected Work, About (Resume will be the fourth). All but the current one
+/* THE VIEWS share one screen: home, Selected Work, About, Experience. All but the current one
    are .is-off. Changing view fades the old one out, then the new one in from a soft blur; the top row stays put,
    apart from the home view's small text in it, which fades with home (data-view). Nothing moves sideways: a
    slide was tried and rejected as distracting. The script in index.html sets the class. Reduced motion: an instant swap. */
@@ -258,6 +258,71 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 .landing .about-away { grid-column: 6 / 10; grid-row: 2; margin-bottom: -6px; }
 @media (hover: hover) { .about-photos img:hover { filter: none; } }
 
+/* EXPERIENCE (Figma 651:8145): the fourth view, the resume. Download resume on columns 1-3, the jobs from column 4
+   (under Contact), education and capabilities from column 9. It is all text, so on short windows the gaps give way
+   first and then the line height, down to 20px; the type never drops under 14. Margins and small type are the landing's. */
+.landing-experience {
+  --xp-line: max(1.43em, clamp(20px, 3.3svh, 24px));
+  --xp-title: max(24px, 1.7143em);
+  --xp-pad: clamp(12px, 2.2svh, 20px);   /* rule to heading */
+  --xp-head: clamp(14px, 4.6svh, 42px);  /* heading to text */
+  --xp-item: clamp(10px, 2.2svh, 20px);  /* between projects */
+  --xp-job: clamp(20px, 5.5svh, 50px);   /* between jobs, and between the two right-hand blocks */
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-content: start;
+  column-gap: 24px;
+  padding-top: 8px;
+  color: var(--landing-ink);
+  line-height: var(--xp-line);
+}
+.xp-download { grid-column: 1 / 4; }
+.landing .xp-download a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.xp-jobs { grid-column: 4 / 9; margin-right: 24px; container-type: inline-size; }
+.xp-side { grid-column: 9 / -1; display: grid; align-content: start; gap: var(--xp-job); }
+.xp-block { padding-top: var(--xp-pad); border-top: 1px solid var(--landing-ink); }
+.landing-experience :is(h2, h3, h4, p, ul, li) { max-width: none; margin: 0; padding: 0; color: inherit; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.landing-experience ul { list-style: none; }
+.landing-experience h2 {
+  margin-bottom: var(--xp-head);
+  font-family: 'Geist Serif', 'PT Serif', Georgia, serif;
+  font-size: var(--xp-title);
+  font-weight: 400;
+  line-height: 1.1667;
+  letter-spacing: -0.012em;
+}
+.landing-experience h2:focus { outline: none; /* focused by script when the view opens */ }
+.landing-experience .xp-capabilities h2 { margin-bottom: calc(var(--xp-head) / 2); }
+.landing-experience :is(h3, p) { font-family: inherit; font-weight: 400; text-wrap: pretty; }
+.landing-experience :is(h4, .xp-name) { font-family: inherit; font-weight: 700; }
+.landing-experience li + li { margin-top: var(--xp-item); }
+.xp-job { display: grid; grid-template-columns: minmax(11.75em, 207fr) 321fr; column-gap: 20px; }
+.xp-job + .xp-job { margin-top: var(--xp-job); }
+.xp-capabilities span { white-space: nowrap; /* a line never breaks inside a capability or starts with its dot */ }
+/* Too narrow for two columns (landscape tablets): employer and role share one line above the projects, and the gaps
+   tighten so the longer column still fits. */
+@container (max-width: 440px) {
+  .xp-job { grid-template-columns: minmax(0, 1fr); row-gap: var(--xp-item); }
+  .xp-job > div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 20px; }
+}
+@media (max-width: 1180px) and (orientation: landscape) {
+  .landing-experience {
+    --xp-head: clamp(14px, 2.6svh, 42px);
+    --xp-item: clamp(10px, 1.6svh, 20px);
+    --xp-job: clamp(20px, 3.5svh, 50px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .about-photos img { transition: filter 0.5s ease; }
   /* visibility waits for the fade on the way out, and flips at once on the way in */
@@ -288,6 +353,20 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .about-photos { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .about-photos img { grid-column: 8 / -1; }
   .about-photos img:first-child { grid-column: 1 / 8; }
+
+  /* Experience: the jobs run to the right margin, with education and capabilities side by side under them. */
+  .landing-experience {
+    --xp-line: max(1.43em, clamp(20px, 2.4svh, 24px));
+    --xp-title: clamp(20px, 2.7vw, 24px);
+    --xp-pad: clamp(12px, 1.6svh, 20px);
+    --xp-head: clamp(14px, 2.4svh, 42px);
+    --xp-item: clamp(10px, 1.6svh, 20px);
+    --xp-job: clamp(20px, 3svh, 50px);
+    row-gap: var(--xp-job);
+  }
+  .xp-jobs { grid-column: 4 / -1; margin-right: 0; }
+  .xp-side { grid-column: 4 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .landing .xp-download a { padding: 0 16px; }
 }
 
 /* Phones are not designed yet (Jenna, 2026-12-30): this only keeps the page readable. */
@@ -308,4 +387,6 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .work-frame { width: 100%; }
   .landing-about { display: flex; flex-direction: column; gap: 32px; }
   .about-photos { height: 100vw; }
+  .landing-experience { display: flex; flex-direction: column; gap: 32px; }
+  .xp-side { grid-template-columns: minmax(0, 1fr); }
 }
