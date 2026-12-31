@@ -3,11 +3,23 @@
    a tighter and larger statement on the Contact column, Last Updated at the bottom left.
    One screen, no scroll: the frame is 100svh, the top row pins to the top gutter and the
    statement to the bottom one, and the pink between them takes up whatever height is left.
-   Loaded after paused.css, which still owns the Selected Work and About dialogs. */
+   Loaded after paused.css, which still owns the About and case-study dialogs. */
 @font-face {
   font-family: 'Geist';
   src: url('../../fonts/Geist-Medium.woff2') format('woff2');
   font-weight: 500;
+  font-display: swap;
+}
+@font-face { /* the text inside an expanded project */
+  font-family: 'Geist';
+  src: url('../../fonts/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face { /* the current page in the nav */
+  font-family: 'Geist';
+  src: url('../../fonts/Geist-Bold.woff2') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
@@ -92,9 +104,125 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .landing-updated { grid-column: 1 / 4; grid-row: 1; }
 
-/* The Selected Work page has a pill-shaped hole in it: keep this type from showing through. */
-.landing { transition: opacity 0.35s ease; }
-html.is-portfolio-open .landing { opacity: 0; }
+/* SELECTED WORK (Figma 639:42): .is-work swaps the lower part of the screen for the project list and
+   its image. Margins and small type are the landing's (32 / 14), not the frame's older 48 / 16. */
+.landing-work { display: none; }
+.landing.is-work .landing-bottom,
+.landing.is-work .landing-pair { display: none; }
+.landing.is-work .landing-work {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  padding-top: 8px;
+}
+.landing [aria-current="page"] { font-weight: 700; }
+
+.landing-work {
+  /* 48px at 1440: the longest title fills the six columns, so it tracks the width */
+  --work-title: min(max(24px, 3.3333vw), 6.5svh);
+  --work-pad: min(20px, 2.2svh);
+  --work-dim: #5c4a4d; /* ink at 70% on the pink */
+}
+.work-index {
+  grid-column: 1 / 7;
+  align-self: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-index li {
+  margin: 0;
+  color: var(--landing-ink);
+  border-top: 1px solid var(--landing-ink);
+}
+.work-index li:last-child { border-bottom: 1px solid var(--landing-ink); }
+/* With a row open, the other rows and their lines step back; the open row's own two lines stay dark. */
+.work-index.has-open li:not(.is-open) { color: var(--work-dim); border-color: var(--work-dim); }
+.work-index.has-open .is-open + li { border-top-color: var(--landing-ink); }
+
+.landing .work-index button {
+  display: block;
+  width: 100%;
+  padding-block: var(--work-pad);
+  color: inherit;
+  font-family: 'Geist Serif', 'PT Serif', Georgia, serif;
+  font-size: var(--work-title);
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  text-align: left;
+}
+.landing .work-index button:hover { text-decoration: none; }
+.landing .work-index button:focus-visible { outline-offset: -2px; }
+
+/* One row opens as another closes on the same curve, so the list's height holds and rows never slip out
+   from under the pointer. Closed text is hidden, not just clipped, so Tab skips its link. */
+.work-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.work-more > div { min-height: 0; overflow: hidden; }
+.is-open > .work-more { grid-template-rows: 1fr; visibility: visible; }
+.landing .work-more p { margin: 0; font-weight: 400; text-wrap: pretty; }
+.landing .work-more .work-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: var(--work-pad);
+}
+.landing .work-more a { color: inherit; font-weight: 400; }
+.landing .work-more a:focus-visible { outline-offset: -2px; }
+
+/* The largest 4:5 frame its space allows, on the bottom right corner. */
+.work-figure {
+  grid-column: 8 / -1;
+  container-type: size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.work-frame {
+  position: relative;
+  width: min(100cqw, 80cqh);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d9d9d9;
+}
+.work-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.16; /* crops off the rounded corners baked into these files */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.work-frame img.is-active { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing.is-work .landing-work { animation: landing-swap 0.35s ease; }
+  .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
+  .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
+  @keyframes landing-swap { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .work-frame img { transition: none; } }
+
+/* Upright tablets: half the width is too narrow for the titles, so the image sits above the list. The list's
+   row is sized for one open project (four titles, 72px of text, its gaps), so the image never resizes. */
+@media (orientation: portrait) {
+  .landing-work { --work-title: clamp(32px, 5.2vw, 64px); }
+  .landing.is-work .landing-work {
+    grid-template-rows: minmax(0, 1fr) calc(5.68 * var(--work-title) + 10 * var(--work-pad) + 77px);
+    row-gap: 32px;
+  }
+  .work-index { grid-column: 1 / -1; grid-row: 2; }
+  .work-figure { grid-column: 1 / -1; grid-row: 1; }
+}
 
 /* Phones are not designed yet (Jenna, 2026-12-30): this only keeps the page readable. */
 @media (max-width: 680px) {
@@ -103,4 +231,9 @@ html.is-portfolio-open .landing { opacity: 0; }
   .landing-top > :nth-child(n) { grid-column: auto; }
   .landing-top > :nth-child(2) { grid-row: 2; }
   .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
+  .landing.is-work .landing-work { flex: none; display: flex; flex-direction: column-reverse; gap: 32px; }
+  .landing-work { --work-title: 26px; }
+  .work-index { align-self: stretch; }
+  .work-figure { container-type: normal; }
+  .work-frame { width: 100%; }
 }
