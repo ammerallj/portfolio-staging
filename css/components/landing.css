@@ -1,0 +1,106 @@
+/* LANDING (2026-12, from Figma 8Gznm4LComguDcEPkzbcGb / 639:15, drawn at 1440x900).
+   Departs from the frame at Jenna's pick ("Option B", 2026-12-30): margins 48 -> 32 and scaling,
+   a tighter and larger statement on the Contact column, Last Updated at the bottom left.
+   One screen, no scroll: the frame is 100svh, the top row pins to the top gutter and the
+   statement to the bottom one, and the pink between them takes up whatever height is left.
+   Loaded after paused.css, which still owns the Selected Work and About dialogs. */
+@font-face {
+  font-family: 'Geist';
+  src: url('../../fonts/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('../../fonts/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+html:has(.landing), body:has(.landing) { background: #ffc2cc; }
+
+.landing {
+  --landing-gutter: clamp(24px, 2.2222vw, 48px); /* 32 at 1440 */
+  --landing-ink: #161616;
+  /* 56px at 1440. Grows with the width, held at 40 on tablets, and gives way on short windows. */
+  --landing-statement: min(max(40px, 3.8889vw), 8svh);
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100svh;
+  padding: var(--landing-gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  overflow-y: auto; /* a safety net for windows too small for the content; idle otherwise */
+  color: #000;
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  /* 14, a step under the frame's 16 (Jenna, 2026-12-30: 16 read too big in the browser). Grows only past 1920. */
+  font-size: clamp(14px, 0.73vw, 18px);
+  line-height: 24px; /* every small line sits on one 24px step; also keeps stacked links' targets apart */
+}
+.landing p { max-width: none; margin: 0; }
+
+.landing-top, .landing-bottom {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+/* One shared edge: Contact and the statement both start on column 4. */
+.landing-top { align-items: start; margin-top: -4px; /* the first line's leading */ }
+.landing-top > :nth-child(1) { grid-column: 1 / 4; }
+.landing-top > :nth-child(2) { grid-column: 4 / 9; }
+.landing-top > :nth-child(3) { grid-column: 9 / -1; }
+.landing-group { display: flex; flex-direction: column; align-items: flex-start; }
+.landing-group--end { align-items: flex-end; text-align: right; }
+.landing-group > .landing-pair { margin-top: 24px; }
+.landing-pair > * { display: block; width: fit-content; }
+
+.landing a, .landing button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.landing a:not([href]) { cursor: default; }
+@media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
+.landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+.landing-bottom {
+  align-items: last baseline;
+  padding-top: calc(var(--landing-gutter) * 0.75);
+  border-top: 1px solid var(--landing-ink);
+}
+.landing-statement {
+  grid-column: 4 / -1;
+  grid-row: 1;
+  max-width: 19.5em;
+  margin: 0 0 -0.05em -0.02em; /* optical: ink on the margin and the column edge */
+  color: var(--landing-ink);
+  font-family: 'Geist Serif', 'PT Serif', Georgia, serif;
+  font-size: var(--landing-statement);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.landing-updated { grid-column: 1 / 4; grid-row: 1; }
+
+/* The Selected Work page has a pill-shaped hole in it: keep this type from showing through. */
+.landing { transition: opacity 0.35s ease; }
+html.is-portfolio-open .landing { opacity: 0; }
+
+/* Phones are not designed yet (Jenna, 2026-12-30): this only keeps the page readable. */
+@media (max-width: 680px) {
+  .landing { --landing-gutter: 20px; --landing-statement: 32px; }
+  .landing-top { grid-template-columns: minmax(0, 1fr) auto; row-gap: 32px; }
+  .landing-top > :nth-child(n) { grid-column: auto; }
+  .landing-top > :nth-child(2) { grid-row: 2; }
+  .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
+}
