@@ -155,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=bb827181" />
+  <link rel="stylesheet" href="style.css?v=14b320f8" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -238,7 +238,7 @@
         </div>
         <nav class="landing-group landing-group--end" aria-label="Site navigation">
           <button type="button" data-work-open>Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
-          <button type="button" data-about-toggle aria-controls="about-page" aria-expanded="false">About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+          <button type="button" data-about-open>About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
           <!-- Resume has no file yet, so it is not a link. When the PDF arrives, rename data-href to href with
                its path, and add target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in new tab)". -->
           <a data-href="">Resume <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
@@ -296,45 +296,29 @@
           </div>
         </div>
       </div>
+
+      <!-- ABOUT (Figma 639:171): the same screen again (.landing.is-about). The frame's three boxes are grey, so
+           these photos are stand-ins until Jenna picks. -->
+      <div class="landing-about" id="about-view">
+        <h2 class="visually-hidden" id="about-heading" tabindex="-1">About</h2>
+        <div class="about-bio">
+          <p>I’m a product designer based in Seattle. Over the last decade, I’ve designed products used by billions, shaping how people get things done, engage meaningfully with content through messaging, and foster communities.</p>
+          <p>Accessibility is a huge part of how I design. I focus on building shared foundations that teams can use as their products grow. Most of my work happens in between product boundaries. I think about how products behave, which patterns are worth sharing, and where context calls for a more bespoke approach.</p>
+          <p>I like design that makes the next step feel obvious. As AI makes it easier to build more, I think choosing what to leave out matters even more. Every unnecessary decision we remove makes a product easier to use.</p>
+        </div>
+        <div class="about-photos">
+          <img src="images/about-portrait.jpg" width="1000" height="1333" style="object-position: 50% 40%" alt="Portrait of Jenna Ammerall in a white t-shirt, looking off to the side" loading="lazy" />
+          <img src="images/about-carousel-3.jpg" width="1000" height="1250" style="object-position: 50% 45%" alt="Maeve the dachshund looking up at the camera, a hand cupping her chin" loading="lazy" />
+          <img src="images/about-photo4.jpg?v=2" width="900" height="1200" style="object-position: 50% 72%" alt="Jenna standing on a granite summit, looking out over a city at dusk" loading="lazy" />
+        </div>
+        <p class="about-away">Away from the screen, you’ll usually find me spending time with my velcro dachshund (Maeve), planning my next weekend escape, or wandering through art exhibitions. I’ve also found an unexpected appreciation for the quirks of running a small community since joining my condominium association’s board.</p>
+      </div>
     </section>
 
     <!-- Case study: a project's own page, shown over Selected Work in a frame. Closed = inert + hidden. -->
     <section class="portfolio-page" id="project-page" role="dialog" aria-modal="true" aria-label="Case study" aria-hidden="true" inert>
       <button type="button" class="portfolio-close" data-project-close aria-label="Close case study"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <div class="portfolio-project"><iframe class="portfolio-project-frame" title="Case study" src="about:blank"></iframe></div>
-    </section>
-
-    <!-- About page: a white page over the home, opened by the top nav's
-         About item. Closed = inert + hidden. Copy moved here from the old #about. -->
-    <section class="portfolio-page about-page" id="about-page" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true" inert>
-      <button type="button" class="portfolio-close" data-about-close aria-label="Close about"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <div class="portfolio-scroll" data-lenis-prevent>
-        <div class="site-container about-modal-inner">
-          <h2 class="portfolio-title" id="about-title">About</h2>
-          <div class="about-modal-photos" role="group" aria-label="Photos">
-            <figure class="about-modal-portrait"><img src="images/about-portrait.jpg" width="1000" height="1333" style="object-position: 50% 34%; width: 44cqw; translate: calc(-50% + 2.6cqw) 0" alt="Portrait of Jenna Ammerall in a white t-shirt, looking off to the side" /></figure>
-            <figure><img src="images/about-carousel-3.jpg" width="1000" height="1250" style="object-position: 50% 45%; width: 62cqw; translate: calc(-50% + 4.4cqw) 0" alt="Maeve the dachshund looking up at the camera, a hand cupping her chin" loading="lazy" /></figure>
-          </div>
-          <div class="about-modal-content" data-lenis-prevent>
-            <div class="about-modal-body">
-              <p>I’m a product designer based in Seattle, with a focus on cross-product interaction design. Over the last decade, I’ve designed products used by billions, shaping how people get things done and engage meaningfully with content through messaging and communities.</p>
-              <p>Accessibility is part of how I design. I focus on building shared foundations that teams can use as their products grow. Most of my work happens in the seams between products. I think about how products behave, which patterns are worth sharing, and where context calls for a more bespoke approach.</p>
-              <p>Away from the screen, you’ll usually find me spending time with my velcro dachshund, Maeve, discovering new music, or wandering through art exhibitions. I’ve also found an unexpected appreciation for the quirks of running a small community since joining my condominium association’s board.</p>
-            </div>
-            <dl class="about-modal-facts">
-              <div class="about-modal-facts-row">
-                <dt>Now</dt>
-                <dd><span>Verisimilitude Studio</span><span>Designer &amp; Co-founder</span></dd>
-              </div>
-              <div class="about-modal-facts-row">
-                <dt>Past</dt>
-                <dd><span>Meta</span><span>2022–2026</span></dd>
-                <dd><span>Microsoft</span><span>2017–2022</span></dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
     </section>
 
   </main>
@@ -344,53 +328,60 @@
 
 
   <script>
-    // SELECTED WORK: a second state of the same screen, with its own address (#selected-work) so the
-    // browser's Back button, Escape and the name at the top left all return to the landing.
+    // SELECTED WORK and ABOUT: two more states of the same screen, each with its own address (#selected-work,
+    // #about), so the browser's Back button works and Escape and the name at the top left return to the landing.
     (function () {
-      var root = document.documentElement;
       var landing = document.querySelector('.landing');
-      var openBtn = document.querySelector('[data-work-open]');
       var home = document.querySelector('[data-home]');
       var contact = document.querySelector('[data-contact]');
       var page = document.getElementById('project-page');
-      if (!landing || !openBtn || !page) return;
-      var HASH = '#selected-work';
-      var isWork = function () { return landing.classList.contains('is-work'); };
+      if (!landing || !page) return;
+      var VIEWS = {
+        work: { hash: '#selected-work', btn: landing.querySelector('[data-work-open]') },
+        about: { hash: '#about', btn: landing.querySelector('[data-about-open]') }
+      };
+      var view = null; // 'work', 'about', or null on the landing
 
       function render() {
-        // #work-section is what the case-study pages' own Work link points at.
-        var work = location.hash === HASH || location.hash === '#work-section';
-        landing.classList.toggle('is-work', work);
-        landing.setAttribute('aria-labelledby', work ? 'work-heading' : 'landing-heading');
-        if (work) {
-          openBtn.setAttribute('aria-current', 'page');
+        var hash = location.hash === '#work-section' ? '#selected-work' : location.hash; // the case-study pages' own Work link
+        view = null;
+        Object.keys(VIEWS).forEach(function (name) {
+          var on = VIEWS[name].hash === hash;
+          if (on) view = name;
+          landing.classList.toggle('is-' + name, on);
+          if (on) VIEWS[name].btn.setAttribute('aria-current', 'page');
+          else VIEWS[name].btn.removeAttribute('aria-current');
+        });
+        landing.setAttribute('aria-labelledby', (view || 'landing') + '-heading');
+        if (view) {
           home.setAttribute('href', './');
           contact.setAttribute('href', 'mailto:ammerallj@gmail.com'); // the address itself is hidden here
         } else {
-          openBtn.removeAttribute('aria-current');
           home.removeAttribute('href');
           contact.removeAttribute('href');
         }
+        if (view !== 'work') expand(null);
       }
       function goHome() {
+        var btn = VIEWS[view].btn;
         history.pushState(null, '', location.pathname + location.search);
         render();
-        expand(null);
-        openBtn.focus({ preventScroll: true });
+        btn.focus({ preventScroll: true });
       }
-      openBtn.addEventListener('click', function () {
-        if (isWork()) return;
-        history.pushState(null, '', HASH);
-        render();
-        document.getElementById('work-heading').focus({ preventScroll: true });
+      Object.keys(VIEWS).forEach(function (name) {
+        VIEWS[name].btn.addEventListener('click', function () {
+          if (view === name) return;
+          history.pushState(null, '', VIEWS[name].hash);
+          render();
+          document.getElementById(name + '-heading').focus({ preventScroll: true });
+        });
       });
       home.addEventListener('click', function (e) {
-        if (!isWork() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (!view || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         goHome();
       });
       window.addEventListener('popstate', function () { setProject(null); render(); });
-      render();
 
       // One row is open at a time. A mouse opens a row by pointing at it and closes it by leaving the list;
       // touch and keyboard toggle it. The image stays on the last row opened.
@@ -424,6 +415,7 @@
         if (e.pointerType !== 'mouse' || page.classList.contains('is-open') || list.querySelector(':focus-visible')) return;
         expand(null);
       });
+      render();
 
       // A project with a page opens over the list in a frame (its ?embed mode hides the site chrome).
       var frame = page.querySelector('iframe');
@@ -453,37 +445,9 @@
         if (e.origin === location.origin && e.data && e.data.type === 'portfolio-close-project') setProject(null);
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape' || root.classList.contains('is-about-open')) return; // About closes itself
+        if (e.key !== 'Escape') return;
         if (page.classList.contains('is-open')) setProject(null);
-        else if (isWork()) goHome();
-      });
-    })();
-  </script>
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var page = document.getElementById('about-page');
-      var btn = document.querySelector('[data-about-toggle]');
-      var home = document.getElementById('main-content');
-      if (!page || !btn) return;
-      var closeBtn = page.querySelector('[data-about-close]');
-      function set(open) {
-        root.classList.toggle('is-about-open', open);
-        page.classList.toggle('is-open', open);
-        if (window.__lenis) { if (open) window.__lenis.stop(); else window.__lenis.start(); }
-        page.inert = !open;
-        page.setAttribute('aria-hidden', open ? 'false' : 'true');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        home.querySelectorAll('.landing a, .landing button').forEach(function (el) {
-          if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
-        });
-        if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
-      }
-      btn.addEventListener('click', function () { set(true); });
-      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && root.classList.contains('is-about-open')) { set(false); btn.focus({ preventScroll: true }); }
+        else if (view) goHome();
       });
     })();
   </script>
