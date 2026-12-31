@@ -155,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6e4eac41" />
+  <link rel="stylesheet" href="style.css?v=77295062" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeistSerif-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Medium.woff2" crossorigin />
   <!-- Pre-paint flags, set only when JS runs:
@@ -232,16 +232,26 @@
           <p><a data-home>Jenna Ammerall</a></p>
           <p class="landing-pair" data-view="home"><span>Interaction Design</span> <span>Accessibility</span></p>
         </div>
-        <div class="landing-group">
+        <!-- Always shown on the home view. On the others it opens from Contact: hover, tap or keyboard focus. -->
+        <div class="landing-group landing-contact">
           <p><a data-contact>Contact</a></p>
-          <p class="landing-pair" data-view="home"><a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a> <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, /in/ammerallj/ (opens in new tab)">/in/ammerallj/</a></p>
+          <p class="landing-pair" id="contact-items" data-view="home"><a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a> <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, /in/ammerallj/ (opens in new tab)">/in/ammerallj/</a></p>
         </div>
-        <nav class="landing-group landing-group--end" aria-label="Site navigation">
-          <button type="button" data-work-open>Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
-          <button type="button" data-about-open>About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
-          <!-- Resume has no file yet, so it is not a link. When the PDF arrives, rename data-href to href with
-               its path, and add target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in new tab)". -->
-          <a data-href="">Resume <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
+        <!-- Home lists every page. The other views show their own name and a menu button that opens the rest. -->
+        <nav class="landing-nav" aria-label="Site navigation">
+          <div class="landing-group landing-group--end" data-view="home">
+            <button type="button" data-work-open>Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+            <button type="button" data-about-open>About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+            <button type="button" data-experience-open>Experience <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+          </div>
+          <div class="landing-group landing-group--end is-off" data-view="inner" inert>
+            <button type="button" class="landing-menu-toggle" aria-current="page" aria-expanded="false" aria-controls="landing-menu"><span data-menu-label></span><span class="visually-hidden">, menu</span> <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 3.5h14M1 8h14M1 12.5h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <div class="landing-group landing-group--end landing-menu is-off" id="landing-menu" inert>
+              <button type="button" data-go="work">Selected Work <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+              <button type="button" data-go="about">About <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+              <button type="button" data-go="experience">Experience <span aria-hidden="true">&#8599;&#xFE0E;</span></button>
+            </div>
+          </div>
         </nav>
       </div>
       <!-- The views share one screen, one shown at a time; see THE VIEWS in landing.css. -->
@@ -258,7 +268,7 @@
 
       <!-- SELECTED WORK (Figma 639:42): the second view.
            A row expands on hover, tap or Enter (Figma 639:110, 192, 218, 271) and shows its image. "Read case
-           study" is a link only where the page exists: the others park theirs in data-href, like Resume -->
+           study" is a link only where the page exists: the others park theirs in data-href. -->
       <div class="landing-view landing-work is-off" id="work-view" data-view="work" inert>
         <h2 class="visually-hidden" id="work-heading" tabindex="-1">Selected Work</h2>
         <ol class="work-index" role="list">
@@ -317,6 +327,52 @@
         </div>
         <p class="about-away">Away from the screen, you’ll usually find me spending time with my velcro dachshund (Maeve), planning my next weekend escape, or wandering through art exhibitions. I’ve also found an unexpected appreciation for the quirks of running a small community since joining my condominium association’s board.</p>
       </div>
+
+      <!-- EXPERIENCE (Figma 651:8247): the fourth view, the resume. The PDF doesn't exist yet, so Download resume
+           is not a link: when it arrives, rename data-href to href with its path and add the download attribute. -->
+      <div class="landing-view landing-experience is-off" id="experience-view" data-view="experience" inert>
+        <h2 id="experience-heading" tabindex="-1">Experience</h2>
+        <div class="xp-jobs">
+          <div class="xp-row">
+            <div>
+              <h3>Meta / 2022–2026</h3>
+              <p>Senior Product Designer</p>
+            </div>
+            <ul role="list">
+              <li><h4>Central Accessibility</h4><p>Led accessibility tooling, guidance, and education for product teams.</p></li>
+              <li><h4>Facebook Messaging &amp; Private Sharing</h4><p>Improved conversation continuity across Facebook and Messenger.</p></li>
+              <li><h4>Facebook Groups</h4><p>Simplified group navigation and expanded Community Chats discovery.</p></li>
+            </ul>
+          </div>
+          <div class="xp-row">
+            <div>
+              <h3>Microsoft / 2017–2022</h3>
+              <p>UX Designer</p>
+            </div>
+            <ul role="list">
+              <li><h4>Microsoft Loop</h4><p>Defined the identity and behavior of live collaborative components across apps.</p></li>
+              <li><h4>Microsoft 365</h4><p>Modernized ribbons and command surfaces through Fluent Design.</p></li>
+            </ul>
+          </div>
+        </div>
+        <div class="xp-side">
+          <div class="xp-row">
+            <div>
+              <h3>Education &amp; Credentials</h3>
+              <p>2017</p>
+            </div>
+            <ul role="list">
+              <li><h4>Rochester Institute of Technology</h4><p>BFA, New Media Design</p></li>
+              <li><h4>IAAP</h4><p>Certified Professional in Accessibility Core Competencies (CPACC)</p></li>
+            </ul>
+          </div>
+          <div class="xp-row xp-capabilities">
+            <div><h3>Capabilities</h3></div>
+            <p><span>Cross-product interaction design ·</span> <span>Product foundations ·</span> <span>Workflow simplification ·</span> <span>Accessibility strategy ·</span> <span>Design enablement ·</span> <span>Cross-functional alignment</span></p>
+          </div>
+        </div>
+        <p class="xp-download"><a data-href="">Download resume <span aria-hidden="true">&#8595;&#xFE0E;</span></a></p>
+      </div>
       </div>
     </section>
 
@@ -333,8 +389,8 @@
 
 
   <script>
-    // SELECTED WORK and ABOUT: two more views of the same screen, each with its own address (#selected-work,
-    // #about), so the browser's Back button works and Escape and the name at the top left return to the landing.
+    // SELECTED WORK, ABOUT and EXPERIENCE: three more views of the same screen, each with its own address
+    // (#selected-work, #about, #experience), so the browser's Back button works and Escape and the name at the top left return to the landing.
     (function () {
       var landing = document.querySelector('.landing');
       var home = document.querySelector('[data-home]');
@@ -342,10 +398,11 @@
       var page = document.getElementById('project-page');
       if (!landing || !page) return;
       var VIEWS = {
-        work: { hash: '#selected-work', btn: landing.querySelector('[data-work-open]') },
-        about: { hash: '#about', btn: landing.querySelector('[data-about-open]') }
+        work: { name: 'Selected Work', hash: '#selected-work', btn: landing.querySelector('[data-work-open]') },
+        about: { name: 'About', hash: '#about', btn: landing.querySelector('[data-about-open]') },
+        experience: { name: 'Experience', hash: '#experience', btn: landing.querySelector('[data-experience-open]') }
       };
-      var view = null; // 'work', 'about', or null on the landing
+      var view = null; // 'work', 'about', 'experience', or null on the landing
 
       // The change of view: the old one fades out and the new one fades in from a blur (CSS transitions in landing.css).
       var panels = landing.querySelectorAll('[data-view]');
@@ -360,11 +417,13 @@
         if (name === shown) return;
         shown = name;
         panels.forEach(function (el) {
-          var off = el.getAttribute('data-view') !== name;
+          var own = el.getAttribute('data-view');
+          var off = own === 'inner' ? name === 'home' : own !== name;
           if (!animate) el.style.transition = 'none';
           el.classList.toggle('is-off', off);
           el.inert = off;
         });
+        contactOpen = false; // the loop above has just hidden its items (or, on home, shown them)
         clearTimeout(changeTimer);
         if (!animate) {
           landing.offsetWidth; // apply the swap before transitions come back
@@ -375,22 +434,83 @@
         changeTimer = setTimeout(settled, 430); // 0.08s + 0.35s in landing.css
       }
 
+      // CONTACT, away from home: its two items show below it, where the home view has them.
+      var contactGroup = landing.querySelector('.landing-contact');
+      var contactItems = document.getElementById('contact-items');
+      var contactOpen = false;
+      var contactTimer;
+      function openContact(open) {
+        clearTimeout(contactTimer);
+        if (!view || open === contactOpen) return;
+        contactOpen = open;
+        contactItems.classList.toggle('is-off', !open);
+        contactItems.inert = !open;
+        contact.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      var openAtPress = false; // focus opens the items before the click arrives, so a tap has to know how it found them
+      contact.addEventListener('pointerdown', function () { openAtPress = contactOpen; });
+      contact.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') openContact(true); });
+      contact.addEventListener('focus', function () { if (contact.matches(':focus-visible')) openContact(true); });
+      contact.addEventListener('click', function (e) { openContact(!(openAtPress && e.pointerType !== 'mouse')); });
+      contact.addEventListener('keydown', function (e) {
+        if (!view || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        openContact(!contactOpen);
+      });
+      contactGroup.addEventListener('pointerenter', function () { clearTimeout(contactTimer); });
+      contactGroup.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse' || contactGroup.querySelector(':focus-visible')) return;
+        clearTimeout(contactTimer);
+        contactTimer = setTimeout(openContact, 150, false); // forgives a slip off the edge on the way down
+      });
+      contactGroup.addEventListener('focusout', function (e) {
+        if (!contactGroup.contains(e.relatedTarget) && !contactGroup.matches(':hover')) openContact(false);
+      });
+      document.addEventListener('pointerdown', function (e) { if (!contactGroup.contains(e.target)) openContact(false); });
+
+      // THE MENU, away from home: the current page's name opens the other pages below it.
+      var menuToggle = landing.querySelector('.landing-menu-toggle');
+      var menuLabel = landing.querySelector('[data-menu-label]');
+      var menu = document.getElementById('landing-menu');
+      var menuItems = menu.querySelectorAll('[data-go]');
+      var menuOpen = false;
+      function openMenu(open, instant) { // instant: the list is about to change, so it must not fade out showing the new one
+        if (open === menuOpen) return;
+        menuOpen = open;
+        if (instant) menu.style.transition = 'none';
+        menu.classList.toggle('is-off', !open);
+        menu.inert = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (instant) { menu.offsetWidth; menu.style.transition = ''; }
+      }
+      menuToggle.addEventListener('click', function () { openMenu(!menuOpen); });
+      menuToggle.parentNode.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !menuToggle.parentNode.contains(e.relatedTarget)) openMenu(false);
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (!menuToggle.contains(e.target) && !menu.contains(e.target)) openMenu(false);
+      });
+
       function render(animate) {
         var hash = location.hash === '#work-section' ? '#selected-work' : location.hash; // the case-study pages' own Work link
         view = null;
         Object.keys(VIEWS).forEach(function (name) {
           var on = VIEWS[name].hash === hash;
           if (on) view = name;
-          if (on) VIEWS[name].btn.setAttribute('aria-current', 'page');
-          else VIEWS[name].btn.removeAttribute('aria-current');
         });
+        openMenu(false, true);
         landing.setAttribute('aria-labelledby', (view || 'landing') + '-heading');
         if (view) {
+          menuLabel.textContent = VIEWS[view].name;
+          menuItems.forEach(function (item) { item.hidden = item.getAttribute('data-go') === view; });
           home.setAttribute('href', './');
-          contact.setAttribute('href', 'mailto:ammerallj@gmail.com'); // the address itself is hidden here
+          contact.setAttribute('role', 'button');
+          contact.setAttribute('tabindex', '0');
+          contact.setAttribute('aria-controls', 'contact-items');
+          contact.setAttribute('aria-expanded', 'false');
         } else {
           home.removeAttribute('href');
-          contact.removeAttribute('href');
+          ['role', 'tabindex', 'aria-controls', 'aria-expanded'].forEach(function (name) { contact.removeAttribute(name); });
         }
         show(view || 'home', animate !== false && !still.matches);
       }
@@ -400,14 +520,14 @@
         render();
         btn.focus({ preventScroll: true });
       }
-      Object.keys(VIEWS).forEach(function (name) {
-        VIEWS[name].btn.addEventListener('click', function () {
-          if (view === name) return;
-          history.pushState(null, '', VIEWS[name].hash);
-          render();
-          document.getElementById(name + '-heading').focus({ preventScroll: true });
-        });
-      });
+      function go(name) {
+        if (view === name) return;
+        history.pushState(null, '', VIEWS[name].hash);
+        render();
+        document.getElementById(name + '-heading').focus({ preventScroll: true });
+      }
+      Object.keys(VIEWS).forEach(function (name) { VIEWS[name].btn.addEventListener('click', function () { go(name); }); });
+      menuItems.forEach(function (item) { item.addEventListener('click', function () { go(item.getAttribute('data-go')); }); });
       home.addEventListener('click', function (e) {
         if (!view || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -482,7 +602,13 @@
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
         if (page.classList.contains('is-open')) setProject(null);
-        else if (view) goHome();
+        else if (menuOpen) { // the first Escape only closes what is open
+          if (menu.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });
+          openMenu(false);
+        } else if (contactOpen) {
+          if (contactItems.contains(document.activeElement)) contact.focus({ preventScroll: true });
+          openContact(false);
+        } else if (view) goHome();
       });
     })();
   </script>

@@ -66,7 +66,14 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 .landing-top > :nth-child(3) { grid-column: 9 / -1; }
 .landing-group { display: flex; flex-direction: column; align-items: flex-start; }
 .landing-group--end { align-items: flex-end; text-align: right; }
+/* The home view's list and the other views' menu share one spot. The list alone sets the row's height, in every view. */
+.landing-nav { display: grid; justify-items: end; }
+.landing-nav > * { grid-area: 1 / 1; }
+.landing-nav > [data-view="inner"] { height: 0; }
+.landing .landing-menu-toggle { display: flex; align-items: center; gap: 10px; }
+.landing-menu-toggle svg { width: 16px; height: 16px; flex: none; }
 .landing-group > .landing-pair { margin: 24px 0 -24px; /* hangs below the row, so the row is the same height in every view */ }
+.landing-top > .landing-contact { justify-self: start; /* only as wide as its text: leaving it closes the items */ }
 .landing-pair > * { display: block; width: fit-content; }
 
 .landing a, .landing button {
@@ -80,11 +87,11 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   text-underline-offset: 0.25em;
   cursor: pointer;
 }
-.landing a:not([href]) { cursor: default; }
-@media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
+.landing a:not([href], [role="button"]) { cursor: default; }
+@media (hover: hover) { .landing a:is([href], [role="button"]):hover, .landing button:hover { text-decoration: underline; } }
 .landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
-/* THE VIEWS share one screen: home, Selected Work, About (Resume will be the fourth). All but the current one
+/* THE VIEWS share one screen: home, Selected Work, About, Experience. All but the current one
    are .is-off. Changing view fades the old one out, then the new one in from a soft blur; the top row stays put,
    apart from the home view's small text in it, which fades with home (data-view). Nothing moves sideways: a
    slide was tried and rejected as distracting. The script in index.html sets the class. Reduced motion: an instant swap. */
@@ -103,7 +110,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .landing-view.is-off { overflow: clip; /* a waiting view must not make this one scroll */ }
 .landing.is-changing .landing-view { pointer-events: none; /* rows fading in under a still pointer must not open */ }
-[data-view].is-off { opacity: 0; filter: blur(16px); visibility: hidden; }
+:is([data-view], .landing-menu).is-off { opacity: 0; filter: blur(16px); visibility: hidden; }
 
 .landing-home { display: flex; flex-direction: column; }
 .landing-bottom {
@@ -258,12 +265,63 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 .landing .about-away { grid-column: 6 / 10; grid-row: 2; margin-bottom: -6px; }
 @media (hover: hover) { .about-photos img:hover { filter: none; } }
 
+/* EXPERIENCE (Figma 651:8247): the fourth view, the resume. Jobs from column 4 (under Contact), education and
+   capabilities from column 9; the title and Download resume on the bottom line, ruled off as on the home view. It is
+   all text, so between 780 and 620px of height the gaps and the line height (24 to 20px) give way; the type never drops
+   under 14. Margins and small type are the landing's. */
+.landing-experience {
+  --xp-line: max(1.43em, clamp(20px, 20px + (100svh - 620px) * 0.025, 24px));
+  --xp-item: clamp(10px, 10px + (100svh - 620px) * 0.036, 20px); /* between projects */
+  --xp-gap: clamp(20px, 20px + (100svh - 620px) * 0.18, 70px);   /* between jobs, and between the right-hand blocks */
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  padding-top: 8px;
+  color: var(--landing-ink);
+  line-height: var(--xp-line);
+}
+.landing-experience :is(h2, h3, h4, p, ul, li) { max-width: none; margin: 0; padding: 0; color: inherit; font-family: inherit; font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: normal; text-wrap: pretty; }
+.landing-experience ul { list-style: none; }
+.landing-experience h4 { font-weight: 700; }
+.xp-jobs { grid-area: 1 / 4 / 2 / 9; margin-right: 24px; }
+.xp-side { grid-area: 1 / 9 / 2 / -1; container-type: inline-size; }
+.xp-row { display: grid; grid-template-columns: minmax(11.75em, 207fr) 321fr; column-gap: 20px; }
+.xp-side .xp-row { grid-template-columns: minmax(10.9em, 207fr) minmax(15.6em, 217fr); }
+.xp-row + .xp-row { margin-top: var(--xp-gap); }
+.landing-experience li + li { margin-top: var(--xp-item); }
+.xp-capabilities span { white-space: nowrap; /* a line never breaks inside a capability or starts with its dot */ }
+/* Too narrow for two columns: the label sits above its text. */
+@container (max-width: 27.9em) {
+  .xp-side .xp-row { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--xp-item) / 2); }
+  .xp-side .xp-row > div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 20px; }
+}
+/* The bottom line. The title comes first in the page's order, for screen readers. */
+.landing-experience::before { content: ''; grid-area: 2 / 1 / 3 / -1; align-self: start; border-top: 1px solid var(--landing-ink); }
+.landing-experience h2 {
+  grid-area: 2 / 1 / 3 / 9;
+  margin: 0 0 -0.05em -0.02em;
+  padding-top: calc(var(--landing-gutter) * 0.75);
+  font-family: 'Geist Serif', 'PT Serif', Georgia, serif;
+  font-size: var(--landing-statement);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+.landing-experience h2:focus { outline: none; /* focused by script when the view opens */ }
+.landing-experience .xp-download { grid-area: 2 / 9 / 3 / -1; align-self: center; justify-self: end; padding-top: calc(var(--landing-gutter) * 0.75); }
+.landing .xp-download a { text-decoration: underline; }
+/* Landscape tablets: the jobs keep both their columns and the right-hand blocks narrow to three. */
+@media (max-width: 1180px) and (orientation: landscape) {
+  .xp-jobs { grid-column: 4 / 10; margin-right: 0; }
+  .xp-side { grid-column: 10 / -1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .about-photos img { transition: filter 0.5s ease; }
   /* visibility waits for the fade on the way out, and flips at once on the way in */
   /* in: 0.35s, starting once the old view is nearly gone, so the two never read as overlapping text. Out: 0.12s. */
-  [data-view] { transition: opacity 0.35s ease-out 0.08s, filter 0.35s ease-out 0.08s, visibility 0s; }
-  [data-view].is-off { transition: opacity 0.12s ease-out, filter 0.12s ease-out, visibility 0s 0.12s; }
+  [data-view], .landing-menu { transition: opacity 0.35s ease-out 0.08s, filter 0.35s ease-out 0.08s, visibility 0s; }
+  :is([data-view], .landing-menu).is-off { transition: opacity 0.12s ease-out, filter 0.12s ease-out, visibility 0s 0.12s; }
   .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
   .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
 }
@@ -288,6 +346,18 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .about-photos { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .about-photos img { grid-column: 8 / -1; }
   .about-photos img:first-child { grid-column: 1 / 8; }
+
+  /* Experience: one list from column 4 to the right margin, every label in one column and all the text in another. */
+  .landing-experience {
+    --xp-line: max(1.43em, clamp(20px, 2.4svh, 24px));
+    --xp-item: clamp(10px, 1.4svh, 20px);
+    --xp-gap: clamp(20px, 3.5svh, 70px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .xp-jobs { grid-area: 1 / 4 / 2 / -1; margin-right: 0; }
+  .xp-side { grid-area: 2 / 4 / 3 / -1; margin-top: var(--xp-gap); }
+  .xp-side .xp-row { grid-template-columns: minmax(11.75em, 207fr) 321fr; }
+  .landing-experience::before, .landing-experience h2, .landing-experience .xp-download { grid-row: 3 / 4; }
 }
 
 /* Phones are not designed yet (Jenna, 2026-12-30): this only keeps the page readable. */
@@ -298,7 +368,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .landing-top > :nth-child(2) { grid-row: 2; }
   .landing-group > .landing-pair { margin-bottom: 0; }
   .landing-views { flex-shrink: 0; }
-  [data-view], [data-view].is-off { transition: none; }
+  :is([data-view], .landing-menu), :is([data-view], .landing-menu).is-off { transition: none; }
   [data-view].is-off { display: none; }
   .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
   .landing-work { display: flex; flex-direction: column-reverse; gap: 32px; }
@@ -308,4 +378,9 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .work-frame { width: 100%; }
   .landing-about { display: flex; flex-direction: column; gap: 32px; }
   .about-photos { height: 100vw; }
+  .landing-experience { display: flex; flex-direction: column; gap: 32px; }
+  .landing-experience::before { content: none; }
+  .landing-experience .xp-download { align-self: flex-start; }
+  .landing-experience .xp-row { grid-template-columns: minmax(0, 1fr); }
+  .xp-side { container-type: normal; margin-top: 0; }
 }
