@@ -258,69 +258,55 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 .landing .about-away { grid-column: 6 / 10; grid-row: 2; margin-bottom: -6px; }
 @media (hover: hover) { .about-photos img:hover { filter: none; } }
 
-/* EXPERIENCE (Figma 651:8145): the fourth view, the resume. Download resume on columns 1-3, the jobs from column 4
-   (under Contact), education and capabilities from column 9. It is all text, so on short windows the gaps give way
-   first and then the line height, down to 20px; the type never drops under 14. Margins and small type are the landing's. */
+/* EXPERIENCE (Figma 651:8247): the fourth view, the resume. Jobs from column 4 (under Contact), education and
+   capabilities from column 9; the title and Download resume on the bottom line, ruled off as on the home view. It is
+   all text, so between 780 and 620px of height the gaps and the line height (24 to 20px) give way; the type never drops
+   under 14. Margins and small type are the landing's. */
 .landing-experience {
-  --xp-line: max(1.43em, clamp(20px, 3.3svh, 24px));
-  --xp-title: max(24px, 1.7143em);
-  --xp-pad: clamp(12px, 2.2svh, 20px);   /* rule to heading */
-  --xp-head: clamp(14px, 4.6svh, 42px);  /* heading to text */
-  --xp-item: clamp(10px, 2.2svh, 20px);  /* between projects */
-  --xp-job: clamp(20px, 5.5svh, 50px);   /* between jobs, and between the two right-hand blocks */
+  --xp-line: max(1.43em, clamp(20px, 20px + (100svh - 620px) * 0.025, 24px));
+  --xp-item: clamp(10px, 10px + (100svh - 620px) * 0.036, 20px); /* between projects */
+  --xp-gap: clamp(20px, 20px + (100svh - 620px) * 0.18, 70px);   /* between jobs, and between the right-hand blocks */
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-content: start;
+  grid-template-rows: minmax(0, 1fr) auto;
   column-gap: 24px;
   padding-top: 8px;
   color: var(--landing-ink);
   line-height: var(--xp-line);
 }
-.xp-download { grid-column: 1 / 4; }
-.landing .xp-download a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 8px;
-  background: #000;
-  color: #fff;
-  font-weight: 400;
-  white-space: nowrap;
-}
-.xp-jobs { grid-column: 4 / 9; margin-right: 24px; container-type: inline-size; }
-.xp-side { grid-column: 9 / -1; display: grid; align-content: start; gap: var(--xp-job); }
-.xp-block { padding-top: var(--xp-pad); border-top: 1px solid var(--landing-ink); }
-.landing-experience :is(h2, h3, h4, p, ul, li) { max-width: none; margin: 0; padding: 0; color: inherit; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.landing-experience :is(h2, h3, h4, p, ul, li) { max-width: none; margin: 0; padding: 0; color: inherit; font-family: inherit; font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: normal; text-wrap: pretty; }
 .landing-experience ul { list-style: none; }
+.landing-experience h4 { font-weight: 700; }
+.xp-jobs { grid-area: 1 / 4 / 2 / 9; margin-right: 24px; }
+.xp-side { grid-area: 1 / 9 / 2 / -1; container-type: inline-size; }
+.xp-row { display: grid; grid-template-columns: minmax(11.75em, 207fr) 321fr; column-gap: 20px; }
+.xp-side .xp-row { grid-template-columns: minmax(10.9em, 207fr) minmax(15.6em, 217fr); }
+.xp-row + .xp-row { margin-top: var(--xp-gap); }
+.landing-experience li + li { margin-top: var(--xp-item); }
+.xp-capabilities span { white-space: nowrap; /* a line never breaks inside a capability or starts with its dot */ }
+/* Too narrow for two columns: the label sits above its text. */
+@container (max-width: 27.9em) {
+  .xp-side .xp-row { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--xp-item) / 2); }
+  .xp-side .xp-row > div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 20px; }
+}
+/* The bottom line. The title comes first in the page's order, for screen readers. */
+.landing-experience::before { content: ''; grid-area: 2 / 1 / 3 / -1; align-self: start; border-top: 1px solid var(--landing-ink); }
 .landing-experience h2 {
-  margin-bottom: var(--xp-head);
+  grid-area: 2 / 1 / 3 / 9;
+  margin: 0 0 -0.05em -0.02em;
+  padding-top: calc(var(--landing-gutter) * 0.75);
   font-family: 'Geist Serif', 'PT Serif', Georgia, serif;
-  font-size: var(--xp-title);
-  font-weight: 400;
-  line-height: 1.1667;
+  font-size: var(--landing-statement);
+  line-height: 1.16;
   letter-spacing: -0.012em;
 }
 .landing-experience h2:focus { outline: none; /* focused by script when the view opens */ }
-.landing-experience .xp-capabilities h2 { margin-bottom: calc(var(--xp-head) / 2); }
-.landing-experience :is(h3, p) { font-family: inherit; font-weight: 400; text-wrap: pretty; }
-.landing-experience :is(h4, .xp-name) { font-family: inherit; font-weight: 700; }
-.landing-experience li + li { margin-top: var(--xp-item); }
-.xp-job { display: grid; grid-template-columns: minmax(11.75em, 207fr) 321fr; column-gap: 20px; }
-.xp-job + .xp-job { margin-top: var(--xp-job); }
-.xp-capabilities span { white-space: nowrap; /* a line never breaks inside a capability or starts with its dot */ }
-/* Too narrow for two columns (landscape tablets): employer and role share one line above the projects, and the gaps
-   tighten so the longer column still fits. */
-@container (max-width: 440px) {
-  .xp-job { grid-template-columns: minmax(0, 1fr); row-gap: var(--xp-item); }
-  .xp-job > div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 20px; }
-}
+.landing-experience .xp-download { grid-area: 2 / 9 / 3 / -1; align-self: center; justify-self: end; padding-top: calc(var(--landing-gutter) * 0.75); }
+.landing .xp-download a { text-decoration: underline; }
+/* Landscape tablets: the jobs keep both their columns and the right-hand blocks narrow to three. */
 @media (max-width: 1180px) and (orientation: landscape) {
-  .landing-experience {
-    --xp-head: clamp(14px, 2.6svh, 42px);
-    --xp-item: clamp(10px, 1.6svh, 20px);
-    --xp-job: clamp(20px, 3.5svh, 50px);
-  }
+  .xp-jobs { grid-column: 4 / 10; margin-right: 0; }
+  .xp-side { grid-column: 10 / -1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -354,19 +340,17 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .about-photos img { grid-column: 8 / -1; }
   .about-photos img:first-child { grid-column: 1 / 8; }
 
-  /* Experience: the jobs run to the right margin, with education and capabilities side by side under them. */
+  /* Experience: one list from column 4 to the right margin, every label in one column and all the text in another. */
   .landing-experience {
     --xp-line: max(1.43em, clamp(20px, 2.4svh, 24px));
-    --xp-title: clamp(20px, 2.7vw, 24px);
-    --xp-pad: clamp(12px, 1.6svh, 20px);
-    --xp-head: clamp(14px, 2.4svh, 42px);
-    --xp-item: clamp(10px, 1.6svh, 20px);
-    --xp-job: clamp(20px, 3svh, 50px);
-    row-gap: var(--xp-job);
+    --xp-item: clamp(10px, 1.4svh, 20px);
+    --xp-gap: clamp(20px, 3.5svh, 70px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
-  .xp-jobs { grid-column: 4 / -1; margin-right: 0; }
-  .xp-side { grid-column: 4 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .landing .xp-download a { padding: 0 16px; }
+  .xp-jobs { grid-area: 1 / 4 / 2 / -1; margin-right: 0; }
+  .xp-side { grid-area: 2 / 4 / 3 / -1; margin-top: var(--xp-gap); }
+  .xp-side .xp-row { grid-template-columns: minmax(11.75em, 207fr) 321fr; }
+  .landing-experience::before, .landing-experience h2, .landing-experience .xp-download { grid-row: 3 / 4; }
 }
 
 /* Phones are not designed yet (Jenna, 2026-12-30): this only keeps the page readable. */
@@ -388,5 +372,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .landing-about { display: flex; flex-direction: column; gap: 32px; }
   .about-photos { height: 100vw; }
   .landing-experience { display: flex; flex-direction: column; gap: 32px; }
-  .xp-side { grid-template-columns: minmax(0, 1fr); }
+  .landing-experience::before { content: none; }
+  .landing-experience .xp-download { align-self: flex-start; }
+  .landing-experience .xp-row { grid-template-columns: minmax(0, 1fr); }
+  .xp-side { container-type: normal; margin-top: 0; }
 }
