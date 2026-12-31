@@ -66,7 +66,14 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 .landing-top > :nth-child(3) { grid-column: 9 / -1; }
 .landing-group { display: flex; flex-direction: column; align-items: flex-start; }
 .landing-group--end { align-items: flex-end; text-align: right; }
+/* The home view's list and the other views' menu share one spot. The list alone sets the row's height, in every view. */
+.landing-nav { display: grid; justify-items: end; }
+.landing-nav > * { grid-area: 1 / 1; }
+.landing-nav > [data-view="inner"] { height: 0; }
+.landing .landing-menu-toggle { display: flex; align-items: center; gap: 10px; }
+.landing-menu-toggle svg { width: 16px; height: 16px; flex: none; }
 .landing-group > .landing-pair { margin: 24px 0 -24px; /* hangs below the row, so the row is the same height in every view */ }
+.landing-top > .landing-contact { justify-self: start; /* only as wide as its text: leaving it closes the items */ }
 .landing-pair > * { display: block; width: fit-content; }
 
 .landing a, .landing button {
@@ -80,8 +87,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   text-underline-offset: 0.25em;
   cursor: pointer;
 }
-.landing a:not([href]) { cursor: default; }
-@media (hover: hover) { .landing a[href]:hover, .landing button:hover { text-decoration: underline; } }
+.landing a:not([href], [role="button"]) { cursor: default; }
+@media (hover: hover) { .landing a:is([href], [role="button"]):hover, .landing button:hover { text-decoration: underline; } }
 .landing a:focus-visible, .landing button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
 /* THE VIEWS share one screen: home, Selected Work, About, Experience. All but the current one
@@ -103,7 +110,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
 }
 .landing-view.is-off { overflow: clip; /* a waiting view must not make this one scroll */ }
 .landing.is-changing .landing-view { pointer-events: none; /* rows fading in under a still pointer must not open */ }
-[data-view].is-off { opacity: 0; filter: blur(16px); visibility: hidden; }
+:is([data-view], .landing-menu).is-off { opacity: 0; filter: blur(16px); visibility: hidden; }
 
 .landing-home { display: flex; flex-direction: column; }
 .landing-bottom {
@@ -313,8 +320,8 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .about-photos img { transition: filter 0.5s ease; }
   /* visibility waits for the fade on the way out, and flips at once on the way in */
   /* in: 0.35s, starting once the old view is nearly gone, so the two never read as overlapping text. Out: 0.12s. */
-  [data-view] { transition: opacity 0.35s ease-out 0.08s, filter 0.35s ease-out 0.08s, visibility 0s; }
-  [data-view].is-off { transition: opacity 0.12s ease-out, filter 0.12s ease-out, visibility 0s 0.12s; }
+  [data-view], .landing-menu { transition: opacity 0.35s ease-out 0.08s, filter 0.35s ease-out 0.08s, visibility 0s; }
+  :is([data-view], .landing-menu).is-off { transition: opacity 0.12s ease-out, filter 0.12s ease-out, visibility 0s 0.12s; }
   .work-index li { transition: color 0.35s ease, border-color 0.35s ease; }
   .work-more { transition: grid-template-rows 0.35s ease, visibility 0.35s; }
 }
@@ -361,7 +368,7 @@ html:has(.landing), body:has(.landing) { background: #ffc2cc; }
   .landing-top > :nth-child(2) { grid-row: 2; }
   .landing-group > .landing-pair { margin-bottom: 0; }
   .landing-views { flex-shrink: 0; }
-  [data-view], [data-view].is-off { transition: none; }
+  :is([data-view], .landing-menu), :is([data-view], .landing-menu).is-off { transition: none; }
   [data-view].is-off { display: none; }
   .landing-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 24px; }
   .landing-work { display: flex; flex-direction: column-reverse; gap: 32px; }
